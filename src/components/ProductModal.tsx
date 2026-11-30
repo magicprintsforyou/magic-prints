@@ -164,6 +164,28 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
               <p className="text-slate-500 font-medium italic text-lg">{product.description}</p>
             </div>
 
+            {/* Good to know — key conditions shown before checkout */}
+            <div className="mb-8 rounded-3xl bg-[#F9F6FF] border border-purple-100 p-5">
+              <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#41137e] mb-3">Good to know before you order</p>
+              <ul className="space-y-1.5 text-sm text-slate-600 font-medium">
+                <li>• Full payment is required before production begins.</li>
+                {((product.id || '') + ' ' + (product.name || '')).toLowerCase().includes('floor') ? (
+                  <>
+                    <li>• 100% removable vinyl for smooth indoor floors — not for concrete or carpet.</li>
+                    <li>• Installation and delivery are quoted separately by location.</li>
+                  </>
+                ) : /banner|flag|seg|tension|retractable|step|stand/.test(((product.id || '') + ' ' + (product.name || '')).toLowerCase()) ? (
+                  <li>• Hardware ships in its carry case. Standard production 5–7 business days.</li>
+                ) : (
+                  <>
+                    <li>• Indoor use only — stand included.</li>
+                    <li>• Ships folded for safe transport — fold lines are normal and flatten out once displayed.</li>
+                  </>
+                )}
+                <li>• Same-day printing available (+$25 express fee).</li>
+              </ul>
+            </div>
+
             <div className="space-y-8 flex-grow">
               
               {/* Size Specification */}
