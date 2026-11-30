@@ -14,12 +14,12 @@ export default function EventsPage() {
 
   const occasions = [
     { id: "birthdays", title: language === 'en' ? "Birthdays (Kids & Adults)" : "Cumpleaños (Niños y Adultos)", image: "/images/events/80th-birthday-backdrop-setup.jpg", count: "4 themes available", icon: <PartyPopper className="text-white" size={20} /> },
-    { id: "babyshowers", title: language === 'en' ? "Baby Showers" : "Baby Showers", image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600", count: "2 themes available", icon: <Heart className="text-white" size={20} /> },
+    { id: "babyshowers", title: language === 'en' ? "Baby Showers" : "Baby Showers", image: "/images/events/baby-shower-safari.jpg", count: "2 themes available", icon: <Heart className="text-white" size={20} /> },
     { id: "weddings", title: language === 'en' ? "Weddings" : "Bodas", image: "/images/events/wedding-floor-wrap-fort-worth.jpg", count: "1 theme available", icon: <Sparkles className="text-white" size={20} /> },
-    { id: "graduations", title: language === 'en' ? "Graduations" : "Graduaciones", image: "/images/events/graduation.jpg", count: "1 theme available", icon: <Award className="text-white" size={20} /> },
-    { id: "churches", title: language === 'en' ? "Churches & Assemblies" : "Iglesias y Asambleas", image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=600", count: "1 theme available", icon: <MapPin className="text-white" size={20} /> },
+    { id: "graduations", title: language === 'en' ? "Graduations" : "Graduaciones", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=600", count: "1 theme available", icon: <Award className="text-white" size={20} /> },
+    { id: "churches", title: language === 'en' ? "Churches & Assemblies" : "Iglesias y Asambleas", image: "/images/photo-board-9671.jpg", count: "1 theme available", icon: <MapPin className="text-white" size={20} /> },
     { id: "corporate", title: language === 'en' ? "Corporate & Expos" : "Corporativos y Ferias", image: "/images/events/samoa-beauty-grand-opening.jpg", count: "2 themes available", icon: <Briefcase className="text-white" size={20} /> },
-    { id: "life", title: language === 'en' ? "Celebrations of Life" : "Memoriales / Vida", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600", count: "1 theme available", icon: <Clock className="text-white" size={20} /> }
+    { id: "life", title: language === 'en' ? "Celebrations of Life" : "Memoriales / Vida", image: "/images/blog/memory-gallery.jpg", count: "1 theme available", icon: <Clock className="text-white" size={20} /> }
   ];
 
   const occasionThemes: Record<string, { key: string; nameEn: string; nameEs: string; descEn: string; descEs: string; image: string }[]> = {
@@ -30,24 +30,24 @@ export default function EventsPage() {
       { key: "birthday", nameEn: "General Birthday Sparkle", nameEs: "Cumpleaños Clásico", descEn: "Banners and photo boards for all ages.", descEs: "Banners y photo boards para todas las edades.", image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=600" }
     ],
     "babyshowers": [
-      { key: "baby shower", nameEn: "Teddy Bear & Cloud Dreams", nameEs: "Sueño de Ositos y Nubes", descEn: "Soft pastel wraps and custom boards.", descEs: "Wraps en colores pastel y boards personalizados.", image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600" },
-      { key: "kids party", nameEn: "Sweet Animals & Pastel Balloons", nameEs: "Animalitos Dulces y Globos", descEn: "Playful designs for baby welcomes.", descEs: "Diseños juguetones para dar la bienvenida al bebé.", image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600" }
+      { key: "baby shower", nameEn: "Teddy Bear & Cloud Dreams", nameEs: "Sueño de Ositos y Nubes", descEn: "Soft pastel wraps and custom boards.", descEs: "Wraps en colores pastel y boards personalizados.", image: "/images/events/baby-shower-safari.jpg" },
+      { key: "kids party", nameEn: "Sweet Animals & Pastel Balloons", nameEs: "Animalitos Dulces y Globos", descEn: "Playful designs for baby welcomes.", descEs: "Diseños juguetones para dar la bienvenida al bebé.", image: "/images/events/baby-shower-pareja.jpg" }
     ],
     "weddings": [
       { key: "wedding", nameEn: "Elegant White & Floral", nameEs: "Elegancia Blanca y Floral", descEn: "Lace arches, floral patterns, and golden lettering.", descEs: "Arcos de encaje, patrones florales y letras doradas.", image: "/images/events/wedding-floor-wrap-fort-worth.jpg" }
     ],
     "graduations": [
-      { key: "graduation", nameEn: "Gold & Black Achievements", nameEs: "Logros Oro y Negro", descEn: "Gowns, caps, diplomas, and victory walls.", descEs: "Togas, birretes, diplomas y muros de victoria.", image: "/images/events/graduation.jpg" }
+      { key: "graduation", nameEn: "Gold & Black Achievements", nameEs: "Logros Oro y Negro", descEn: "Gowns, caps, diplomas, and victory walls.", descEs: "Togas, birretes, diplomas y muros de victoria.", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=600" }
     ],
     "churches": [
-      { key: "wedding", nameEn: "Sacred & Classic Backdrops", nameEs: "Fondos Clásicos y Sagrados", descEn: "Custom prints for religious assemblies.", descEs: "Impresiones personalizadas para asambleas religiosas.", image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=600" }
+      { key: "wedding", nameEn: "Sacred & Classic Backdrops", nameEs: "Fondos Clásicos y Sagrados", descEn: "Custom prints for religious assemblies.", descEs: "Impresiones personalizadas para asambleas religiosas.", image: "/images/photo-board-9671.jpg" }
     ],
     "corporate": [
       { key: "corporate", nameEn: "Polished Brand Exposure", nameEs: "Exposición de Marca Pulida", descEn: "Trade show backdrop banners and flags.", descEs: "Banners de fondo para ferias comerciales y banderas.", image: "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?q=80&w=600" },
       { key: "expo", nameEn: "Trade Show Booth Prints", nameEs: "Impresión de Stand de Expos", descEn: "Roll-up stands, podium graphics, and signs.", descEs: "Banners roll-up, gráficos de podios y letreros.", image: "https://images.unsplash.com/photo-1531058020387-3be344556be6?q=80&w=600" }
     ],
     "life": [
-      { key: "party", nameEn: "Celebrations of Life", nameEs: "Celebración de Vida / Memorial", descEn: "Loving memory photo frames and backdrops.", descEs: "Marcos de fotos y backdrops para recuerdo amoroso.", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600" }
+      { key: "party", nameEn: "Celebrations of Life", nameEs: "Celebración de Vida / Memorial", descEn: "Loving memory photo frames and backdrops.", descEs: "Marcos de fotos y backdrops para recuerdo amoroso.", image: "/images/blog/memory-gallery.jpg" }
     ]
   };
 
