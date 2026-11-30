@@ -32,7 +32,7 @@ export const translations = {
             welcome: 'By Event Planners, For Event Planners',
             title: 'CUSTOM BACKDROPS &',
             title_highlight: 'EVENT PRINTS',
-            subtitle: 'Made in Arlington, TX — foam board backdrops, floor wraps, cut outs, seating charts & more. Ready in days, shipped nationwide. Same-day printing available.',
+            subtitle: 'Made in Arlington, TX — foam board backdrops, floor wraps, cut outs, seating charts & more. Ready in days, shipped nationwide. Rush printing available with pre-approval.',
             cta_primary: 'TRY AI MOCKUP',
             cta_secondary: 'EXPLORE CATALOG',
             backgroundImages: [
@@ -202,7 +202,7 @@ export const translations = {
             welcome: 'De Event Planners para Event Planners',
             title: 'BACKDROPS E IMPRESIONES',
             title_highlight: 'PARA EVENTOS',
-            subtitle: 'Hechos en Arlington, TX: backdrops de foam board, floor wraps, cut outs, seating charts y más. Listos en días, enviados a todo EE. UU. Impresión el mismo día disponible.',
+            subtitle: 'Hechos en Arlington, TX: backdrops de foam board, floor wraps, cut outs, seating charts y más. Listos en días, enviados a todo EE. UU. Impresión rush disponible con aprobación previa.',
             cta_primary: 'PROBAR MOCKUP IA DE VENUE',
             cta_secondary: 'VER CATÁLOGO',
             backgroundImages: [
