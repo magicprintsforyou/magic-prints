@@ -33,7 +33,7 @@ const covers: Record<string, string> = {
   'slim-backlit-seg': '/images/covers/slim-backlit-seg.jpg',
   'backlit-seg-popup': '/images/covers/backlit-seg-popup.jpg',
   'curved-tension-fabric': '/images/covers/curved-tension-fabric.jpg',
-  'themed-props': '/images/covers/themed-props.jpg',
+  'themed-props': '/images/cutouts-princess.jpg',
   'essential-kit': '/images/covers/essential-kit.jpg',
   'deluxe-party-suite': '/images/covers/deluxe-party-suite.jpg',
   'grand-production-kit': '/images/covers/grand-production-kit.jpg',
