@@ -64,7 +64,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
   const basePrice = selectedVariant?.price || product.price || 0;
   const rushSurcharge = 25;
   const rushLabel = (product as any).rush_label || ('Rush Order Delivery');
-  const rushDesc = (product as any).rush_desc || ('Skip the line. Ships faster.');
+  const rushDesc = (product as any).rush_desc || ('Same-day, with our pre-approval and subject to availability. Request by 11 AM for 5–6 PM pickup.');
   const totalPrice = basePrice + (isRushOrder ? rushSurcharge : 0);
 
   if (!isOpen || typeof document === 'undefined') return null;
@@ -186,7 +186,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                     <li>• Ships folded for safe transport — fold lines are normal and flatten out once displayed.</li>
                   </>
                 )}
-                <li>• Same-day printing available (+$25 express fee).</li>
+                <li>• Rush / same-day printing: additional fee, only with our pre-approval and subject to availability (minimum production 6–8 hours; request by 11:00 AM for 5:00–6:00 PM pickup). Rush orders can't be paid online.</li>
               </ul>
             </div>
 
@@ -339,8 +339,13 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
               </button>
             </div>
 
+            {isRushOrder && (
+              <p className="text-xs font-bold text-[#ff2a70] text-center mt-6">
+                Rush order selected: rush printing is approved by us first, based on availability — it can't be paid online. Send the quote request above and we will confirm your pickup time before you pay.
+              </p>
+            )}
             {/* Pay Now — direct Square checkout, alternative to the quote flow */}
-            {SQUARE_LINKS[product.id] && (
+            {SQUARE_LINKS[product.id] && !isRushOrder && (
               <div className="mt-6">
                 <button
                   type="button"
