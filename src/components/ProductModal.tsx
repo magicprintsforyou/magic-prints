@@ -4,6 +4,7 @@ import { X, Upload, Clock, ShieldCheck, ChevronDown } from 'lucide-react';
 import { Product, Variant } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { isDesignPreview } from '../lib/catalogPresentation';
+import { SQUARE_LINKS } from '../constants/squareLinks';
 import { useProducts } from '../context/ProductContext';
 
 const SIZE_REFERENCE_IMAGES: Record<string, string> = {
@@ -334,6 +335,23 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 {selectedFile ? (isAdding ? 'Uploading…' : 'Finalize Quote') : ('Upload File First')}
               </button>
             </div>
+
+            {/* Pay Now — direct Square checkout, alternative to the quote flow */}
+            {SQUARE_LINKS[product.id] && (
+              <div className="mt-6">
+                <a
+                  href={SQUARE_LINKS[product.id]}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block w-full py-5 rounded-full bg-[#ffcc00] hover:bg-[#ffd94d] text-[#41137e] font-black text-sm tracking-widest uppercase text-center shadow-xl transition-all hover:scale-[1.02] active:scale-95"
+                >
+                  Pay Now — Skip the Quote
+                </a>
+                <p className="text-xs font-medium text-slate-400 text-center mt-3">
+                  Pay securely with Square and choose your size on the payment page. Production starts as soon as your payment is confirmed — send us your design file after paying.
+                </p>
+              </div>
+            )}
 
           </div>
         </motion.div>
