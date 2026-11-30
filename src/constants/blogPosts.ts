@@ -27,6 +27,102 @@ export interface BlogPost {
 
 export const BLOG_POSTS: BlogPost[] = [
   {
+    slug: 'custom-dance-floor-wrap-fort-worth-wedding',
+    image: '/images/blog/floor-wrap-installation-fort-worth.jpg',
+    inspirationUrl: 'https://www.instagram.com/magicprintsforyou',
+    imageAlt: {
+      en: 'Custom 10x10 ft white and gold dance floor wrap installed by Magic Prints at a wedding reception in Fort Worth, Texas',
+      es: 'Floor wrap personalizado de 10x10 ft en blanco y dorado instalado por Magic Prints en una recepción de boda en Fort Worth, Texas',
+    },
+    author: 'Magic Prints For You',
+    content: {
+      en: {
+        title: 'A 10x10 Dance Floor Wrap That Became the Centerpiece of the Room',
+        description: 'A real installation in Fort Worth: a custom 10x10 ft removable vinyl dance floor wrap with the couple’s monogram, designed, printed and installed by our team.',
+        tag: 'Dance floor wraps',
+        readTime: '3 min read',
+        intro: [
+          'Some decorations sit in a corner. A dance floor wrap becomes the middle of the party. This 10x10 ft custom wrap was designed, printed and installed by our team for a wedding reception in Fort Worth, Texas — and once it was down, the whole room organized itself around it.',
+          'The design is printed on premium removable vinyl: a clean white background, an elegant gold monogram and the couple’s names at the center of the dance floor. It photographs beautifully from every angle, and when the night ends it comes up cleanly, leaving the venue floor exactly as it was.',
+        ],
+        sections: [
+          {
+            heading: 'Printed to order, installed by our team',
+            paragraphs: ['Every floor wrap is printed to order in our Arlington studio. For DFW events we deliver and install it ourselves, panel by panel, so the design lines up perfectly and the surface is smooth and ready for dancing. Outside DFW, wraps ship folded nationwide with the design mapped for a straightforward self-install on smooth floors.'],
+          },
+          {
+            heading: 'Sizes and prices',
+            bullets: [
+              '6x6 ft — $190 (ships in 2 pieces, easy self-install)',
+              '8x8 ft — $250',
+              '10x10 ft — $350 (the size in this photo)',
+              '12x12 ft — $510',
+              '14x14 ft — $750 · 16x16 ft — $890',
+              '18x18 ft — $1,200 · 20x20 ft — $1,700',
+              'Design is included. Installation and delivery are quoted separately by location.',
+            ],
+          },
+          {
+            heading: 'What to know before you order',
+            bullets: [
+              'The vinyl is 100% removable and made for smooth indoor floors: wood, tile, laminate or sealed surfaces.',
+              'Floor wraps cannot be installed on concrete or on carpet.',
+              'Order 1 to 2 weeks before your event so there is time for design approval and printing.',
+              'Removal after the event is available in DFW and quoted by location and time.',
+            ],
+          },
+          {
+            heading: 'Book your date',
+            paragraphs: ['See the installation video and more real events on Instagram at @magicprintsforyou. To order, find the Custom Vinyl Floor Wrap in our Products catalog and add your size to the quote cart, or message us with your event date, venue city and floor type — we will confirm everything before printing.'],
+          },
+        ],
+        conclusion: 'A dance floor is where your guests will spend the night. A custom wrap with your monogram turns it into the photograph everyone takes home.',
+      },
+      es: {
+        title: 'Un floor wrap de 10x10 que se convirtió en el centro del salón',
+        description: 'Una instalación real en Fort Worth: floor wrap de vinil removible de 10x10 ft con el monograma de la pareja, diseñado, impreso e instalado por nuestro equipo.',
+        tag: 'Floor wraps',
+        readTime: '3 min de lectura',
+        intro: [
+          'Algunas decoraciones se quedan en una esquina. Un floor wrap se convierte en el centro de la fiesta. Este wrap personalizado de 10x10 ft fue diseñado, impreso e instalado por nuestro equipo para una recepción de boda en Fort Worth, Texas, y una vez puesto, todo el salón se organizó alrededor de él.',
+          'El diseño se imprime en vinil removible premium: fondo blanco limpio, un monograma dorado elegante y los nombres de la pareja en el centro de la pista. Se fotografía hermoso desde cualquier ángulo y, cuando termina la noche, se retira limpio, dejando el piso del salón exactamente como estaba.',
+        ],
+        sections: [
+          {
+            heading: 'Impreso a la orden, instalado por nuestro equipo',
+            paragraphs: ['Cada floor wrap se imprime a la orden en nuestro taller de Arlington. Para eventos en DFW lo entregamos e instalamos nosotros mismos, panel por panel, para que el diseño quede perfectamente alineado y la superficie lisa y lista para bailar. Fuera de DFW, los wraps se envían doblados a todo el país con el diseño mapeado para una instalación sencilla sobre pisos lisos.'],
+          },
+          {
+            heading: 'Tamaños y precios',
+            bullets: [
+              '6x6 ft — $190 (se envía en 2 piezas, fácil de instalar por ti mismo)',
+              '8x8 ft — $250',
+              '10x10 ft — $350 (el tamaño de esta foto)',
+              '12x12 ft — $510',
+              '14x14 ft — $750 · 16x16 ft — $890',
+              '18x18 ft — $1,200 · 20x20 ft — $1,700',
+              'El diseño está incluido. La instalación y la entrega se cotizan por separado según la locación.',
+            ],
+          },
+          {
+            heading: 'Lo que debes saber antes de ordenar',
+            bullets: [
+              'El vinil es 100% removible y está hecho para pisos lisos de interior: madera, loseta, laminado o superficies selladas.',
+              'Los floor wraps no se pueden instalar sobre concreto ni sobre alfombra.',
+              'Ordena de 1 a 2 semanas antes de tu evento para que haya tiempo de aprobar el diseño e imprimir.',
+              'El retiro después del evento está disponible en DFW y se cotiza según locación y hora.',
+            ],
+          },
+          {
+            heading: 'Aparta tu fecha',
+            paragraphs: ['Mira el video de la instalación y más eventos reales en Instagram en @magicprintsforyou. Para ordenar, busca el Custom Vinyl Floor Wrap en nuestro catálogo de productos y agrega tu tamaño al carrito de cotización, o escríbenos con la fecha de tu evento, la ciudad del salón y el tipo de piso: confirmamos todo antes de imprimir.'],
+          },
+        ],
+        conclusion: 'La pista de baile es donde tus invitados van a pasar la noche. Un wrap personalizado con tu monograma la convierte en la foto que todos se llevan a casa.',
+      },
+    },
+  },
+  {
     slug: 'accordion-welcome-photo-board-set',
     image: '/images/blog/accordion-welcome.jpg',
     inspirationUrl: 'https://www.instagram.com/magicprintsforyou',
