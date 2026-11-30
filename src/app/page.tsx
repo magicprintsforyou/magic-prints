@@ -100,6 +100,24 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Rush printing — approval only */}
+      <section className="bg-[#ffcc00] px-6 py-10 relative z-10">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center gap-6 text-center md:text-left">
+          <div className="flex-1">
+            <h2 className="text-2xl md:text-3xl font-black tracking-tight text-[#41137e] uppercase">Need it today? Rush printing</h2>
+            <p className="mt-2 text-sm md:text-base font-semibold text-[#41137e]/80">
+              Same-day printing is available for an additional fee — with pre-approval only. Rush orders are accepted
+              based on our approval and availability, need a minimum production time of 6–8 hours, and must be
+              requested by 11:00 AM for pickup between 5:00–6:00 PM. Rush orders are quoted and approved first —
+              they can't be paid online.
+            </p>
+          </div>
+          <Link href="/quote" className="shrink-0 px-8 py-4 rounded-full bg-[#41137e] text-white font-black text-sm tracking-widest uppercase hover:scale-105 transition-all">
+            Request Rush Approval
+          </Link>
+        </div>
+      </section>
+
       {/* Two Primary Shopping Paths */}
       <section className="py-24 bg-[#0A0212] px-6 relative z-10">
         <div className="max-w-7xl mx-auto">
