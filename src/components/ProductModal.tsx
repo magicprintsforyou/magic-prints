@@ -52,6 +52,8 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
   const [isAdding, setIsAdding] = useState<boolean>(false);
   const { uploadImage } = useProducts();
   const [showSizeReference, setShowSizeReference] = useState<boolean>(true);
+  const [payNotice, setPayNotice] = useState<string>('');
+  const [isPaying, setIsPaying] = useState<boolean>(false);
 
   const sizeReference = SIZE_REFERENCE_PRODUCTS.has(product.id)
     ? getSizeReference(selectedVariant?.size)
@@ -170,6 +172,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
               <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#41137e] mb-3">Good to know before you order</p>
               <ul className="space-y-1.5 text-sm text-slate-600 font-medium">
                 <li>• Full payment is required before production begins.</li>
+                <li>• About your image: if the photo or character image you send is too blurry or low quality to print well, we will look for a better-quality version — and if we cannot find one, we will let you know as soon as possible.</li>
                 {((product.id || '') + ' ' + (product.name || '')).toLowerCase().includes('floor') ? (
                   <>
                     <li>• 100% removable vinyl for smooth indoor floors — not for concrete or carpet.</li>
@@ -339,16 +342,56 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
             {/* Pay Now — direct Square checkout, alternative to the quote flow */}
             {SQUARE_LINKS[product.id] && (
               <div className="mt-6">
-                <a
-                  href={SQUARE_LINKS[product.id]}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="block w-full py-5 rounded-full bg-[#ffcc00] hover:bg-[#ffd94d] text-[#41137e] font-black text-sm tracking-widest uppercase text-center shadow-xl transition-all hover:scale-[1.02] active:scale-95"
+                <button
+                  type="button"
+                  disabled={isPaying}
+                  onClick={async () => {
+                    if (!selectedFile) {
+                      setPayNotice('Please upload your design file first (the upload box above) — we need it to start production as soon as you pay.');
+                      return;
+                    }
+                    setPayNotice('');
+                    setIsPaying(true);
+                    try {
+                      let artworkUrl: string | undefined;
+                      if (selectedFile.type.startsWith('image/')) {
+                        try {
+                          const url = await uploadImage(selectedFile, 'client-assets');
+                          if (url && (!url.startsWith('data:') || url.length <= 2000000)) {
+                            artworkUrl = url;
+                          }
+                        } catch (uploadErr) {
+                          console.warn('Pay Now artwork embed failed:', uploadErr);
+                        }
+                      }
+                      await fetch('/api/email', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                          name: `Square Pay Now — ${product.name}`,
+                          email: '',
+                          phone: '',
+                          needs: [product.name],
+                          notes: `PAY NOW via Square. Product: ${product.name}. Size: ${selectedVariant?.size || '—'}. Total shown on website: $${totalPrice.toFixed(2)}. Artwork file name: ${selectedFile.name}. The design file is attached to this email when it is an image. The customer is paying through the Square link right now — match this file with the Square payment by product and amount.`,
+                          fileUrls: artworkUrl ? [artworkUrl] : [],
+                          cart: [],
+                        }),
+                      });
+                    } catch (mailErr) {
+                      console.warn('Pay Now design email failed:', mailErr);
+                    }
+                    setIsPaying(false);
+                    window.open(SQUARE_LINKS[product.id], '_blank', 'noopener');
+                  }}
+                  className="block w-full py-5 rounded-full bg-[#ffcc00] hover:bg-[#ffd94d] text-[#41137e] font-black text-sm tracking-widest uppercase text-center shadow-xl transition-all hover:scale-[1.02] active:scale-95 disabled:opacity-60"
                 >
-                  Pay Now — Skip the Quote
-                </a>
+                  {isPaying ? 'Sending your design…' : 'Pay Now — Skip the Quote'}
+                </button>
+                {payNotice && (
+                  <p className="text-xs font-bold text-[#d90082] text-center mt-3">{payNotice}</p>
+                )}
                 <p className="text-xs font-medium text-slate-400 text-center mt-3">
-                  Pay securely with Square and choose your size on the payment page. Production starts as soon as your payment is confirmed — send us your design file after paying.
+                  Upload your design above first: it comes straight to us with your order, then you pay securely with Square and choose your size on the payment page.
                 </p>
               </div>
             )}
