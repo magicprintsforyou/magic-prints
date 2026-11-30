@@ -505,10 +505,10 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/business-cards.jpg",
         description: "Premium 14pt business cards, full color on both sides with a smooth matte finish. Printed through our trade partner and shipped blind — your clients only see your brand.",
         themes: ["corporate", "retail"],
-        price: 56.00,
+        price: 36.00,
         variants: [
-          { size: "500 Cards (14pt, Both Sides)", price: 56.00 },
-          { size: "1,000 Cards (14pt, Both Sides)", price: 62.00 }
+          { size: "500 Cards (14pt, Both Sides)", price: 36.00 },
+          { size: "1,000 Cards (14pt, Both Sides)", price: 50.00 }
         ]
       },
       {
@@ -518,12 +518,12 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/flyers.jpg",
         description: "Full color flyers on 100lb gloss text, printed on both sides. Perfect for promotions, events and menus to go.",
         themes: ["corporate", "retail", "expo"],
-        price: 99.00,
+        price: 75.00,
         variants: [
-          { size: "4x6 in — 500", price: 99.00 },
-          { size: "4x6 in — 1,000", price: 119.00 },
-          { size: "5x7 in — 500", price: 111.00 },
-          { size: "5x7 in — 1,000", price: 143.00 }
+          { size: "4x6 in — 500", price: 75.00 },
+          { size: "4x6 in — 1,000", price: 95.00 },
+          { size: "5x7 in — 500", price: 79.00 },
+          { size: "5x7 in — 1,000", price: 99.00 }
         ]
       },
       {
@@ -533,10 +533,10 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/postcards.jpg",
         description: "4x6 in postcards on 14pt matte stock, full color on both sides. Great for thank-you mailers, promotions and save the dates.",
         themes: ["corporate", "retail", "wedding"],
-        price: 102.00,
+        price: 99.00,
         variants: [
-          { size: "4x6 in — 500", price: 102.00 },
-          { size: "4x6 in — 1,000", price: 111.00 }
+          { size: "4x6 in — 500", price: 99.00 },
+          { size: "4x6 in — 1,000", price: 105.00 }
         ]
       },
       {
@@ -546,10 +546,10 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/invitations.jpg",
         description: "5x7 in flat invitations and thank you cards, full color on both sides on premium gloss stock. Envelopes available on request.",
         themes: ["wedding", "quinceanera", "birthday", "corporate"],
-        price: 111.00,
+        price: 95.00,
         variants: [
-          { size: "5x7 in — 500", price: 111.00 },
-          { size: "5x7 in — 1,000", price: 143.00 }
+          { size: "5x7 in — 500", price: 95.00 },
+          { size: "5x7 in — 1,000", price: 119.00 }
         ]
       },
       {
@@ -559,10 +559,10 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/menus.jpg",
         description: "8.5x11 in flat menus, full color on both sides on 100lb gloss text. Sharp photos, easy-to-read layouts, fast turnaround for restaurants and food trucks.",
         themes: ["corporate", "retail"],
-        price: 108.00,
+        price: 59.00,
         variants: [
-          { size: "8.5x11 in — 100", price: 108.00 },
-          { size: "8.5x11 in — 250", price: 138.00 }
+          { size: "8.5x11 in — 100", price: 59.00 },
+          { size: "8.5x11 in — 250", price: 119.00 }
         ]
       },
       {
@@ -587,10 +587,10 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/stickers.jpg",
         description: "3x3 in paper stickers with UV coating, individually cut. Indoor use — perfect for packaging, seals and handouts.",
         themes: ["corporate", "retail"],
-        price: 109.00,
+        price: 75.00,
         variants: [
-          { size: "3x3 in — 250", price: 109.00 },
-          { size: "3x3 in — 500", price: 125.00 }
+          { size: "3x3 in — 250", price: 75.00 },
+          { size: "3x3 in — 500", price: 99.00 }
         ]
       },
       {
@@ -600,10 +600,10 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/roll-labels.jpg",
         description: "3x3 in white vinyl roll labels with clear gloss laminate — waterproof and made for indoor and outdoor use. Ideal for product packaging, jars and bottles.",
         themes: ["corporate", "retail"],
-        price: 229.00,
+        price: 179.00,
         variants: [
-          { size: "3x3 in — 250", price: 229.00 },
-          { size: "3x3 in — 500", price: 321.00 }
+          { size: "3x3 in — 250", price: 179.00 },
+          { size: "3x3 in — 500", price: 269.00 }
         ]
       },
       {
@@ -628,10 +628,10 @@ export const CATEGORIZED_PRODUCTS = {
         image: "/images/print/yard-signs.jpg",
         description: "24x18 in coroplast yard signs, full color. For birthdays, graduations, real estate and business promotions. H-stakes available on request.",
         themes: ["birthday", "graduation", "corporate", "retail"],
-        price: 30.00,
+        price: 18.00,
         variants: [
-          { size: "24x18 in — 1 Sign", price: 30.00 },
-          { size: "24x18 in — Pack of 10", price: 240.00 }
+          { size: "24x18 in — 1 Sign", price: 18.00 },
+          { size: "24x18 in — Pack of 10", price: 179.00 }
         ]
       },
       {
