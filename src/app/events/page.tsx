@@ -15,7 +15,7 @@ export default function EventsPage() {
   const occasions = [
     { id: "birthdays", title: language === 'en' ? "Birthdays (Kids & Adults)" : "Cumpleaños (Niños y Adultos)", image: "/images/events/80th-birthday-backdrop-setup.jpg", count: "4 themes available", icon: <PartyPopper className="text-white" size={20} /> },
     { id: "babyshowers", title: language === 'en' ? "Baby Showers" : "Baby Showers", image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600", count: "2 themes available", icon: <Heart className="text-white" size={20} /> },
-    { id: "weddings", title: language === 'en' ? "Weddings" : "Bodas", image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600", count: "1 theme available", icon: <Sparkles className="text-white" size={20} /> },
+    { id: "weddings", title: language === 'en' ? "Weddings" : "Bodas", image: "/images/events/wedding-floor-wrap-fort-worth.jpg", count: "1 theme available", icon: <Sparkles className="text-white" size={20} /> },
     { id: "graduations", title: language === 'en' ? "Graduations" : "Graduaciones", image: "/images/events/graduation.jpg", count: "1 theme available", icon: <Award className="text-white" size={20} /> },
     { id: "churches", title: language === 'en' ? "Churches & Assemblies" : "Iglesias y Asambleas", image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=600", count: "1 theme available", icon: <MapPin className="text-white" size={20} /> },
     { id: "corporate", title: language === 'en' ? "Corporate & Expos" : "Corporativos y Ferias", image: "/images/events/samoa-beauty-grand-opening.jpg", count: "2 themes available", icon: <Briefcase className="text-white" size={20} /> },
@@ -34,7 +34,7 @@ export default function EventsPage() {
       { key: "kids party", nameEn: "Sweet Animals & Pastel Balloons", nameEs: "Animalitos Dulces y Globos", descEn: "Playful designs for baby welcomes.", descEs: "Diseños juguetones para dar la bienvenida al bebé.", image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600" }
     ],
     "weddings": [
-      { key: "wedding", nameEn: "Elegant White & Floral", nameEs: "Elegancia Blanca y Floral", descEn: "Lace arches, floral patterns, and golden lettering.", descEs: "Arcos de encaje, patrones florales y letras doradas.", image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600" }
+      { key: "wedding", nameEn: "Elegant White & Floral", nameEs: "Elegancia Blanca y Floral", descEn: "Lace arches, floral patterns, and golden lettering.", descEs: "Arcos de encaje, patrones florales y letras doradas.", image: "/images/events/wedding-floor-wrap-fort-worth.jpg" }
     ],
     "graduations": [
       { key: "graduation", nameEn: "Gold & Black Achievements", nameEs: "Logros Oro y Negro", descEn: "Gowns, caps, diplomas, and victory walls.", descEs: "Togas, birretes, diplomas y muros de victoria.", image: "/images/events/graduation.jpg" }
