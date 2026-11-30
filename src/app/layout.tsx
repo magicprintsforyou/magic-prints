@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Navbar from "../components/Navbar";
-import AIAssistant from "../components/AIAssistant";
-import Footer from "../components/Footer";
-import LiveChat from "../components/LiveChat";
+import SiteChrome from "../components/SiteChrome";
 import { ProductProvider } from "../context/ProductContext";
 
 export const metadata: Metadata = {
@@ -26,19 +23,7 @@ export default function RootLayout({
       </head>
       <body className="antialiased min-h-screen flex flex-col font-sans">
         <ProductProvider>
-          <Navbar />
-          <AIAssistant />
-
-          <main className="flex-grow relative pt-8">
-            {/* Subtle background glow effect like the V2 site */}
-            <div className="absolute top-0 left-0 w-full h-[800px] overflow-hidden -z-10 pointer-events-none">
-              <div className="absolute top-[-20%] left-[-10%] w-[50%] h-[50%] rounded-full bg-[#ff2a70]/20 blur-[120px]"></div>
-              <div className="absolute top-[10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-[#00f2fe]/10 blur-[120px]"></div>
-            </div>
-            {children}
-          </main>
-          <Footer />
-          <LiveChat />
+          <SiteChrome>{children}</SiteChrome>
         </ProductProvider>
       </body>
     </html>
