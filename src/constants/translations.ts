@@ -30,15 +30,16 @@ export const translations = {
         },
         hero: {
             welcome: 'By Event Planners, For Event Planners',
-            title: 'HIGH-IMPACT EVENT PRINTS &',
-            title_highlight: 'ON-SITE VENUE SETUP',
-            subtitle: 'Eliminate setup stress. We print, deliver, and install premium backdrops, floor wraps, and custom signs directly at your venue.',
+            title: 'CUSTOM BACKDROPS &',
+            title_highlight: 'EVENT PRINTS',
+            subtitle: 'Made in Arlington, TX — foam board backdrops, floor wraps, cut outs, seating charts & more. Ready in days, shipped nationwide. Same-day printing available.',
             cta_primary: 'TRY AI MOCKUP',
             cta_secondary: 'EXPLORE CATALOG',
             backgroundImages: [
-                "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=2000",
-                "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=2000",
-                "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=2000"
+                "/images/events/wedding-floor-wrap-fort-worth.jpg",
+                "/images/events/80th-birthday-backdrop-setup.jpg",
+                "/images/events/samoa-beauty-grand-opening.jpg",
+                "/images/events/herling-energy-crane.jpg"
             ]
         },
         process: {
@@ -199,15 +200,16 @@ export const translations = {
         },
         hero: {
             welcome: 'De Event Planners para Event Planners',
-            title: 'IMPRESIONES DE ALTO IMPACTO E',
-            title_highlight: 'INSTALACIÓN DIRECTA EN VENUE',
-            subtitle: 'Elimina el estrés del montaje. Imprimimos, entregamos e instalamos profesionalmente tus backdrops, vinilos de piso y señalética directamente en tu evento.',
+            title: 'BACKDROPS E IMPRESIONES',
+            title_highlight: 'PARA EVENTOS',
+            subtitle: 'Hechos en Arlington, TX: backdrops de foam board, floor wraps, cut outs, seating charts y más. Listos en días, enviados a todo EE. UU. Impresión el mismo día disponible.',
             cta_primary: 'PROBAR MOCKUP IA DE VENUE',
             cta_secondary: 'VER CATÁLOGO',
             backgroundImages: [
-                "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?auto=format&fit=crop&q=80&w=2000",
-                "https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&q=80&w=2000",
-                "https://images.unsplash.com/photo-1505236858219-8359eb29e329?auto=format&fit=crop&q=80&w=2000"
+                "/images/events/wedding-floor-wrap-fort-worth.jpg",
+                "/images/events/80th-birthday-backdrop-setup.jpg",
+                "/images/events/samoa-beauty-grand-opening.jpg",
+                "/images/events/herling-energy-crane.jpg"
             ]
         },
         process: {

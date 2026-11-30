@@ -3,7 +3,7 @@ import { Product } from '../types';
 export const CATEGORIZED_PRODUCTS = {
   photoBoards: {
     title: "Premium Photo Boards & Panels",
-    description: "Museum-grade rigid substrates for high-impact backdrops and displays.",
+    description: "Museum-grade rigid substrates for high-impact backdrops and displays. Indoor use, stand included — from $120.",
     image: "/images/photo-board-9856.jpg",
     items: [
       {
@@ -208,14 +208,14 @@ export const CATEGORIZED_PRODUCTS = {
   },
   props: {
     title: "Foam Board Props & Cut-outs",
-    description: "Life-size figures and character props for immersive event themes.",
-    image: "/images/covers/themed-props.jpg",
+    description: "Life-size figures and character props for immersive event themes — from $40.",
+    image: "/images/events/jungle-safari.jpg",
     items: [
       {
         id: "themed-props",
         name: "Custom Life-Size Cutout",
         category: "Props",
-        image: "/images/covers/themed-props.jpg",
+        image: "/images/events/jungle-safari.jpg",
         description: "Custom photo cutouts on durable coroplast with a matching stand. Perfect for birthdays, graduations, weddings and quinceañeras.",
         themes: ["kids birthday", "barbie", "safari", "superhero", "graduation", "wedding"],
         price: 40.00,
@@ -231,14 +231,14 @@ export const CATEGORIZED_PRODUCTS = {
   },
   floorWraps: {
     title: "Luxury Floor Wraps",
-    description: "Turn your event floor into a canvas with high-density non-slip vinyl.",
-    image: "/images/floor-wrap-wedding.jpg",
+    description: "Turn your event floor into a canvas with high-density non-slip vinyl. Design included; installation quoted separately — from $190.",
+    image: "/images/events/wedding-floor-wrap-fort-worth.jpg",
     items: [
       {
         id: "custom-floor-wrap",
         name: "Custom Vinyl Floor Wrap",
         category: "Floor",
-        image: "/images/floor-wrap-wedding.jpg",
+        image: "/images/events/wedding-floor-wrap-fort-worth.jpg",
         description: "Custom printed floor wraps with non-slip vinyl. Design included. Installation and delivery available at an additional cost.",
         themes: ["wedding", "corporate", "party", "dance"],
         price: 250.00,
@@ -259,8 +259,8 @@ export const CATEGORIZED_PRODUCTS = {
   },
   themedKits: {
     title: "Signature Event Packages",
-    description: "Curated kits with everything you need for a professional themed setup.",
-    image: "/images/covers/grand-production-kit.jpg",
+    description: "Curated kits with everything you need for a professional themed setup — from $240.",
+    image: "/images/anand-karaj-combo.jpg",
     items: [
       {
         id: "anand-karaj-welcome-backdrop-combo",
@@ -296,7 +296,7 @@ export const CATEGORIZED_PRODUCTS = {
         id: "grand-production-kit",
         name: "Grand Production Kit",
         category: "Signature",
-        image: "/images/covers/grand-production-kit.jpg",
+        image: "/images/anand-karaj-combo.jpg",
         description: "A full museum-grade production for elite corporate and social events.",
         price: 850.00,
         includes: ["2 Giant Backdrop Panels", "3 Props of any size", "1 Large Floor Wrap (8x8)"],
