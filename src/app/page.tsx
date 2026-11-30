@@ -28,7 +28,7 @@ export default function Home() {
   const router = useRouter();
 
   useEffect(() => {
-    const timer = setTimeout(() => setShowHeroLogo(false), 5000);
+    const timer = setTimeout(() => setShowHeroLogo(false), 1500);
     return () => clearTimeout(timer);
   }, []);
 
@@ -84,9 +84,12 @@ export default function Home() {
             </span>
           </h1>
           <p className="text-[#a0a0a0] text-xl md:text-2xl mb-12 max-w-3xl mx-auto font-light italic leading-relaxed">
-            {t?.hero?.subtitle || 'Transforming ordinary spaces into museum-grade experiences.'}
+            {t?.hero?.subtitle || 'Custom backdrops & event prints — made in Arlington, TX. Ready in days, shipped nationwide.'}
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-8 mt-12">
+          <div className="flex flex-col sm:flex-row flex-wrap justify-center gap-8 mt-12">
+            <Link href="/quote" className="px-16 py-7 bg-[#ffcc00] text-black rounded-full font-black text-2xl hover:scale-105 transition-all shadow-[0_0_40px_rgba(255,204,0,0.45)] text-center flex items-center justify-center gap-3">
+              {language === 'en' ? 'Get a Free Quote' : 'Cotización Gratis'}
+            </Link>
             <Link href="/events" className="px-16 py-7 bg-gradient-to-r from-[#cc004e] to-[#d90082] text-white rounded-full font-black text-2xl hover:scale-105 transition-all shadow-[0_0_40px_rgba(217,0,130,0.4)] text-center flex items-center justify-center gap-3">
               <Calendar className="w-6 h-6" /> {t?.nav?.eventShop || 'Shop by Event'}
             </Link>
@@ -154,14 +157,14 @@ export default function Home() {
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { title: language === 'en' ? "Children's Birthdays" : "Cumpleaños Infantiles", image: "https://images.unsplash.com/photo-1530103043960-ef38714abb15?q=80&w=600", icon: <Gift className="text-white" size={20} /> },
-              { title: language === 'en' ? "Adult Birthdays" : "Cumpleaños de Adultos", image: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80&w=600", icon: <PartyPopper className="text-white" size={20} /> },
-              { title: language === 'en' ? "Baby Showers" : "Baby Showers", image: "https://images.unsplash.com/photo-1519689680058-324335c77eba?q=80&w=600", icon: <Heart className="text-white" size={20} /> },
-              { title: language === 'en' ? "Weddings" : "Bodas", image: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600", icon: <Sparkles className="text-white" size={20} /> },
+              { title: language === 'en' ? "Children's Birthdays" : "Cumpleaños Infantiles", image: "/images/photo-board-9750.jpg", icon: <Gift className="text-white" size={20} /> },
+              { title: language === 'en' ? "Adult Birthdays" : "Cumpleaños de Adultos", image: "/images/photo-board-8871.jpg", icon: <PartyPopper className="text-white" size={20} /> },
+              { title: language === 'en' ? "Baby Showers" : "Baby Showers", image: "/images/events/baby-shower-safari.jpg", icon: <Heart className="text-white" size={20} /> },
+              { title: language === 'en' ? "Weddings" : "Bodas", image: "/images/events/wedding-floor-wrap-fort-worth.jpg", icon: <Sparkles className="text-white" size={20} /> },
               { title: language === 'en' ? "Graduations" : "Graduaciones", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=600", icon: <Award className="text-white" size={20} /> },
-              { title: language === 'en' ? "Churches" : "Iglesias", image: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?q=80&w=600", icon: <MapPin className="text-white" size={20} /> },
-              { title: language === 'en' ? "Corporate & Schools" : "Corporativos y Escuelas", image: "https://images.unsplash.com/photo-1431540015161-0bf868a2d407?q=80&w=600", icon: <Briefcase className="text-white" size={20} /> },
-              { title: language === 'en' ? "Celebrations of Life" : "Memoriales / Vida", image: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=600", icon: <Clock className="text-white" size={20} /> }
+              { title: language === 'en' ? "Churches" : "Iglesias", image: "/images/photo-board-9671.jpg", icon: <MapPin className="text-white" size={20} /> },
+              { title: language === 'en' ? "Corporate & Schools" : "Corporativos y Escuelas", image: "/images/events/samoa-beauty-storefront.jpg", icon: <Briefcase className="text-white" size={20} /> },
+              { title: language === 'en' ? "Celebrations of Life" : "Memoriales / Vida", image: "/images/blog/memory-gallery.jpg", icon: <Clock className="text-white" size={20} /> }
             ].map((evt, i) => (
               <Link href="/events" key={i} className="group relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg border border-slate-100 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
                 <img src={evt.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={evt.title} />
@@ -173,6 +176,37 @@ export default function Home() {
                   <div className="w-8 h-8 rounded-full bg-[#cc004e] flex items-center justify-center shrink-0 ml-2 group-hover:scale-110 transition-transform">
                     {evt.icon}
                   </div>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Real Events Across DFW */}
+      <section className="py-24 bg-[#0A0212] px-6 relative z-10">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-5xl md:text-7xl font-black text-white uppercase tracking-tighter mb-4">
+              {language === 'en' ? 'Real Events, Real Clients' : 'Eventos Reales, Clientes Reales'}
+            </h2>
+            <p className="text-gray-400 font-bold uppercase tracking-[0.3em] text-xs">
+              {language === 'en' ? 'Our own work across DFW — designed, printed and installed by our Arlington team' : 'Nuestro trabajo en DFW — diseñado, impreso e instalado por nuestro equipo de Arlington'}
+            </p>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { title: language === 'en' ? 'Wedding Floor Wrap' : 'Floor Wrap de Boda', city: 'Fort Worth, TX', image: '/images/events/wedding-floor-wrap-fort-worth.jpg', href: '/blog/custom-dance-floor-wrap-fort-worth-wedding' },
+              { title: language === 'en' ? 'Grand Opening Setup' : 'Montaje de Apertura', city: 'Irving, TX', image: '/images/events/samoa-beauty-grand-opening.jpg', href: '/events' },
+              { title: language === 'en' ? 'Heavy Machinery Decals' : 'Decals para Maquinaria', city: 'Dallas, TX', image: '/images/events/herling-energy-crane.jpg', href: '/events' },
+              { title: language === 'en' ? 'Welcome Sign + Backdrop' : 'Welcome Sign + Backdrop', city: 'Richardson, TX', image: '/images/anand-karaj-combo.jpg', href: '/products' }
+            ].map((job, i) => (
+              <Link href={job.href} key={i} className="group relative rounded-3xl overflow-hidden aspect-[4/5] shadow-lg border border-white/10 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+                <img src={job.image} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt={job.title} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+                <div className="absolute bottom-6 left-6 right-6">
+                  <p className="text-[#ffcc00] font-black text-[10px] uppercase tracking-[0.3em] mb-1">{job.city}</p>
+                  <h4 className="text-lg font-black text-white uppercase tracking-tight leading-tight">{job.title}</h4>
                 </div>
               </Link>
             ))}
