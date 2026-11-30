@@ -492,5 +492,175 @@ export const CATEGORIZED_PRODUCTS = {
         rush_desc: "Deliver in 2 business days instead of standard 5-7 days."
       }
     ]
+  },
+  printEssentials: {
+    title: "Business Printing & Paper Products",
+    description: "Business cards, flyers, menus, event programs, stickers and labels with wholesale trade printing and blind shipping — plus vinyl banners, yard signs, decals and table covers. Priced with production and delivery included.",
+    image: "/images/print/business-cards.jpg",
+    items: [
+      {
+        id: "business-cards",
+        name: "Business Cards",
+        category: "Print Essentials",
+        image: "/images/print/business-cards.jpg",
+        description: "Premium 14pt business cards, full color on both sides with a smooth matte finish. Printed through our trade partner and shipped blind — your clients only see your brand.",
+        themes: ["corporate", "retail"],
+        price: 56.00,
+        variants: [
+          { size: "500 Cards (14pt, Both Sides)", price: 56.00 },
+          { size: "1,000 Cards (14pt, Both Sides)", price: 62.00 }
+        ]
+      },
+      {
+        id: "flyers",
+        name: "Flyers",
+        category: "Print Essentials",
+        image: "/images/print/flyers.jpg",
+        description: "Full color flyers on 100lb gloss text, printed on both sides. Perfect for promotions, events and menus to go.",
+        themes: ["corporate", "retail", "expo"],
+        price: 99.00,
+        variants: [
+          { size: "4x6 in — 500", price: 99.00 },
+          { size: "4x6 in — 1,000", price: 119.00 },
+          { size: "5x7 in — 500", price: 111.00 },
+          { size: "5x7 in — 1,000", price: 143.00 }
+        ]
+      },
+      {
+        id: "postcards",
+        name: "Postcards",
+        category: "Print Essentials",
+        image: "/images/print/postcards.jpg",
+        description: "4x6 in postcards on 14pt matte stock, full color on both sides. Great for thank-you mailers, promotions and save the dates.",
+        themes: ["corporate", "retail", "wedding"],
+        price: 102.00,
+        variants: [
+          { size: "4x6 in — 500", price: 102.00 },
+          { size: "4x6 in — 1,000", price: 111.00 }
+        ]
+      },
+      {
+        id: "invitations-thank-you",
+        name: "Invitations & Thank You Cards",
+        category: "Print Essentials",
+        image: "/images/print/invitations.jpg",
+        description: "5x7 in flat invitations and thank you cards, full color on both sides on premium gloss stock. Envelopes available on request.",
+        themes: ["wedding", "quinceanera", "birthday", "corporate"],
+        price: 111.00,
+        variants: [
+          { size: "5x7 in — 500", price: 111.00 },
+          { size: "5x7 in — 1,000", price: 143.00 }
+        ]
+      },
+      {
+        id: "restaurant-menus",
+        name: "Restaurant Menus",
+        category: "Print Essentials",
+        image: "/images/print/menus.jpg",
+        description: "8.5x11 in flat menus, full color on both sides on 100lb gloss text. Sharp photos, easy-to-read layouts, fast turnaround for restaurants and food trucks.",
+        themes: ["corporate", "retail"],
+        price: 108.00,
+        variants: [
+          { size: "8.5x11 in — 100", price: 108.00 },
+          { size: "8.5x11 in — 250", price: 138.00 }
+        ]
+      },
+      {
+        id: "event-programs",
+        name: "Event Programs (Booklets)",
+        category: "Print Essentials",
+        image: "/images/print/event-programs.jpg",
+        description: "Saddle-stitched 8-page program booklets for weddings, quinceañeras, church services and ceremonies. Full color throughout with a self cover.",
+        themes: ["wedding", "quinceanera", "corporate"],
+        price: 265.00,
+        variants: [
+          { size: "5.5x8.5 in, 8 Pages — 100", price: 265.00 },
+          { size: "5.5x8.5 in, 8 Pages — 250", price: 345.00 },
+          { size: "8.5x11 in, 8 Pages — 100", price: 397.00 },
+          { size: "8.5x11 in, 8 Pages — 250", price: 643.00 }
+        ]
+      },
+      {
+        id: "paper-stickers",
+        name: "Stickers (Paper)",
+        category: "Print Essentials",
+        image: "/images/print/stickers.jpg",
+        description: "3x3 in paper stickers with UV coating, individually cut. Indoor use — perfect for packaging, seals and handouts.",
+        themes: ["corporate", "retail"],
+        price: 109.00,
+        variants: [
+          { size: "3x3 in — 250", price: 109.00 },
+          { size: "3x3 in — 500", price: 125.00 }
+        ]
+      },
+      {
+        id: "vinyl-roll-labels",
+        name: "Vinyl Roll Labels",
+        category: "Print Essentials",
+        image: "/images/print/roll-labels.jpg",
+        description: "3x3 in white vinyl roll labels with clear gloss laminate — waterproof and made for indoor and outdoor use. Ideal for product packaging, jars and bottles.",
+        themes: ["corporate", "retail"],
+        price: 229.00,
+        variants: [
+          { size: "3x3 in — 250", price: 229.00 },
+          { size: "3x3 in — 500", price: 321.00 }
+        ]
+      },
+      {
+        id: "vinyl-banners",
+        name: "Vinyl Banners",
+        category: "Signage",
+        image: "/images/print/vinyl-banners.jpg",
+        description: "13 oz vinyl banners with grommets, full color single-sided print. Made through our Texas trade partner with next-day production.",
+        themes: ["corporate", "retail", "expo", "birthday"],
+        price: 42.00,
+        variants: [
+          { size: "2x4 ft", price: 42.00 },
+          { size: "3x6 ft", price: 63.00 },
+          { size: "4x6 ft", price: 76.00 },
+          { size: "4x8 ft", price: 94.00 }
+        ]
+      },
+      {
+        id: "yard-signs",
+        name: "Yard Signs",
+        category: "Signage",
+        image: "/images/print/yard-signs.jpg",
+        description: "24x18 in coroplast yard signs, full color. For birthdays, graduations, real estate and business promotions. H-stakes available on request.",
+        themes: ["birthday", "graduation", "corporate", "retail"],
+        price: 30.00,
+        variants: [
+          { size: "24x18 in — 1 Sign", price: 30.00 },
+          { size: "24x18 in — Pack of 10", price: 240.00 }
+        ]
+      },
+      {
+        id: "window-vehicle-decals",
+        name: "Window & Vehicle Decals",
+        category: "Signage",
+        image: "/images/print/decals.jpg",
+        description: "Custom decals and lettering for storefront windows, vehicles and equipment. Printed vinyl or cut vinyl, made to your size — installation available in DFW.",
+        themes: ["corporate", "retail"],
+        price: 25.00,
+        variants: [
+          { size: "2x2 ft", price: 25.00 },
+          { size: "3x3 ft", price: 55.00 },
+          { size: "4x4 ft", price: 95.00 }
+        ]
+      },
+      {
+        id: "table-covers",
+        name: "Custom Table Covers",
+        category: "Signage",
+        image: "/images/print/table-covers.jpg",
+        description: "Full color table covers with your logo, made for standard folding tables. A must for expos, markets and corporate events.",
+        themes: ["corporate", "expo", "retail"],
+        price: 129.00,
+        variants: [
+          { size: "6 ft Table", price: 129.00 },
+          { size: "8 ft Table", price: 149.00 }
+        ]
+      }
+    ]
   }
 };
