@@ -209,13 +209,13 @@ export const CATEGORIZED_PRODUCTS = {
   props: {
     title: "Foam Board Props & Cut-outs",
     description: "Life-size figures and character props for immersive event themes — from $40.",
-    image: "/images/events/jungle-safari.jpg",
+    image: "/images/cutouts-princess.jpg",
     items: [
       {
         id: "themed-props",
         name: "Custom Life-Size Cutout",
         category: "Props",
-        image: "/images/events/jungle-safari.jpg",
+        image: "/images/cutouts-princess.jpg",
         description: "Custom photo cutouts on durable coroplast with a matching stand. Perfect for birthdays, graduations, weddings and quinceañeras.",
         themes: ["kids birthday", "barbie", "safari", "superhero", "graduation", "wedding"],
         price: 40.00,
