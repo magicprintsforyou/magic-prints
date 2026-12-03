@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { ShoppingBag, ChevronRight, User, Mail, Phone, Calendar, MapPin, Truck, Clock, Tag, Sparkles, Paperclip, X } from 'lucide-react';
 import { useLanguage, useProducts } from '@/context/ProductContext';
+import { SQUARE_LINKS } from '../../constants/squareLinks';
 
 export default function CheckoutPage() {
   const router = useRouter();
@@ -144,6 +145,44 @@ export default function CheckoutPage() {
   return (
     <div className="flex flex-col min-h-screen bg-[#0A0212] text-white pt-32 pb-24 px-6 relative overflow-hidden">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-[#d90082]/10 rounded-full blur-[120px] pointer-events-none"></div>
+
+      {/* Pay Now — direct Square payment, no form required */}
+      {(() => {
+        const payableItems = cart.filter((item) => SQUARE_LINKS[item.product.id] && !(item.config as any)?.isRushOrder);
+        if (payableItems.length === 0) return null;
+        return (
+          <div className="max-w-7xl mx-auto w-full relative z-10 mb-12 bg-[#ffcc00]/10 border border-[#ffcc00]/40 rounded-[2.5rem] p-8 md:p-10 backdrop-blur-md shadow-2xl">
+            <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight text-[#ffcc00] mb-3">
+              {language === 'en' ? 'Pay Now — Skip the Form' : 'Paga Ahora — Sin Llenar el Formulario'}
+            </h2>
+            <p className="text-white/70 text-sm md:text-base font-light leading-relaxed mb-6 max-w-3xl">
+              {language === 'en'
+                ? 'You can pay right away with Square, no questionnaire needed. After paying, you will land on a page where you can send us your design files. Rush orders and items without a pay button are handled with the form below, and we will send you a payment link.'
+                : 'Puedes pagar de una vez con Square, sin llenar el cuestionario. Al pagar, llegas a una página donde nos envías tus archivos de diseño. Las órdenes rush y los productos sin botón de pago se manejan con el formulario de abajo y te enviamos tu enlace de pago.'}
+            </p>
+            <div className="space-y-3">
+              {payableItems.map((item) => (
+                <div key={item.id} className="flex flex-wrap items-center justify-between gap-4 bg-black/30 border border-white/10 rounded-2xl px-5 py-4">
+                  <div className="min-w-0">
+                    <p className="font-bold text-white leading-tight truncate">{item.product.name}</p>
+                    <p className="text-xs text-white/40 uppercase tracking-wider font-semibold mt-0.5">
+                      {item.config?.variant?.size || 'Standard'} · Qty: {item.quantity}
+                    </p>
+                  </div>
+                  <a
+                    href={SQUARE_LINKS[item.product.id]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-8 py-3.5 bg-[#ffcc00] text-black rounded-full font-black text-xs tracking-widest uppercase hover:scale-[1.03] active:scale-95 transition-all shadow-lg whitespace-nowrap"
+                  >
+                    {language === 'en' ? 'Pay Now' : 'Pagar Ahora'}
+                  </a>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+      })()}
 
       <div className="max-w-7xl mx-auto w-full relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
         
