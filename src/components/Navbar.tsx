@@ -45,6 +45,7 @@ const Navbar = () => {
     { label: t?.nav?.eventShop || 'SHOP BY EVENT', href: '/events' },
     { label: t?.nav?.productShop || 'SHOP BY PRODUCT', href: '/products' },
     { label: t?.nav?.corporate || 'CORPORATE', href: '/corporate' },
+    { label: t?.nav?.wraps || 'CAR WRAPS', href: '/wraps' },
     { label: t?.nav?.history || 'OUR STORY', href: '/our-story' },
     { label: t?.nav?.blog || 'BLOG', href: '/blog' },
     { label: t?.nav?.quote || 'CUSTOM QUOTE', href: '/quote' },
@@ -266,7 +267,7 @@ const Navbar = () => {
                   : 'bg-[#d90082] text-white hover:bg-[#ff2a70] hover:scale-[1.02]'
                 }`}
               >
-                {language === 'en' ? 'Proceed to Quote' : 'Proceder a Cotización'}
+                {language === 'en' ? 'Checkout — Pay Now or Quote' : 'Pagar Ahora o Cotizar'}
               </button>
             </div>
           </div>
