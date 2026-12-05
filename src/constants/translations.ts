@@ -16,6 +16,7 @@ export const translations = {
             quote: 'CUSTOM QUOTE',
             history: 'OUR STORY',
             corporate: 'CORPORATE',
+            wraps: 'CAR WRAPS',
             blog: 'BLOG',
             products: 'CATALOG',
             inspire: 'AI VENUE MOCKUP',
@@ -186,10 +187,12 @@ export const translations = {
             quote: 'COTIZACIÓN VIP',
             history: 'NUESTRA HISTORIA',
             corporate: 'CORPORATIVO',
+            wraps: 'WRAPS PARA CARROS',
             blog: 'BLOG',
             products: 'CATÁLOGO',
             inspire: 'MOCKUP IA VENUE',
             admin: 'PORTAL ADMIN',
+            
         },
         announcement: "Impresiones personalizadas en DFW | Pickup en 3-4 días hábiles | Delivery local | Envío UPS | Fast Print disponible",
         homePaths: {
