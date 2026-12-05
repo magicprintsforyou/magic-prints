@@ -226,6 +226,15 @@ export const CATEGORIZED_PRODUCTS = {
           { size: "5 ft", price: 85.00 },
           { size: "6 ft", price: 95.00 },
         ]
+      },
+      {
+        id: "custom-photo-booth-box",
+        name: "Custom Photo Booth Box",
+        category: "Props",
+        image: "/images/photo-booth-box.jpg",
+        description: "A life-size photo booth box customized with your name, theme and colors — the one in the photo was made for a Victoria's Secret style birthday. Made in Arlington, TX. LOCAL PICKUP OR DELIVERY ONLY: this product cannot be shipped. Delivery and installation available for an additional fee.",
+        themes: ["birthday", "wedding", "quinceanera", "corporate"],
+        price: 680.00,
       }
     ]
   },
