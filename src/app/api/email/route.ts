@@ -48,7 +48,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const body = await req.json();
-    const { name, email, phone, company, eventDate, location, budget, promoCode, needs, notes, fileUrls, cart, cartTotal, deliveryMethod, shippingAddress, discountApplied, finalTotal } = body;
+    const { name, email, phone, company, eventDate, location, budget, promoCode, needs, notes, fileUrls, cart, cartTotal, deliveryMethod, shippingAddress, discountApplied, finalTotal, kind } = body;
 
     let cartHtml = '';
     if (Array.isArray(cart) && cart.length > 0) {
@@ -170,15 +170,28 @@ export async function POST(req: Request) {
     let adminEmailId = null;
     let clientEmailId = null;
 
+    const isPayNow = kind === 'paynow';
+    const isDesign = kind === 'design';
+    const adminSubject = isPayNow
+      ? `VENTA — Pago directo Square: ${Array.isArray(needs) ? needs.join(', ') : needs} — ${name}`
+      : isDesign
+        ? `Diseño recibido tras pago — ${name}`
+        : `✨ New Quote Request: ${name}`;
+    const adminTitle = isPayNow
+      ? 'VENTA — Pago directo (Square)'
+      : isDesign
+        ? 'Diseño recibido tras pago (Square)'
+        : 'New Magic Inquiry!';
+
     // 1. Send Email to Admin (Magic Prints Team) - MISSION CRITICAL
     try {
       const adminResponse = await resend.emails.send({
         from: 'Magic Prints <noreply@magicprintsforyou.com>',
         to: 'info@magicprintsforyou.com',
-        subject: `✨ New Quote Request: ${name}`,
+        subject: adminSubject,
         html: `
           <div style="font-family: sans-serif; padding: 20px; color: #333;">
-            <h2 style="color: #d90082;">New Magic Inquiry!</h2>
+            <h2 style="color: #d90082;">${adminTitle}</h2>
             <p><strong>Client:</strong> ${name}</p>
             <p><strong>Email:</strong> ${email}</p>
             <p><strong>Phone:</strong> ${phone}</p>
@@ -208,6 +221,22 @@ export async function POST(req: Request) {
       }, { status: 500 });
     }
 
+    const clientIntro = isDesign
+      ? `<strong style="color: white;">Recibimos tu diseño y ya lo unimos a tu pago.</strong><br>We received your design file and matched it with your payment.`
+      : isPayNow
+        ? `<strong style="color: white;">Recibimos tu diseño y los datos de tu orden.</strong><br>We received your design and your order details.`
+        : `<strong style="color: white;">Recibimos tu orden exitosamente.</strong><br>We successfully received your order.`;
+    const clientNext = isDesign
+      ? `Tu orden entra a producción. Te confirmaremos los detalles de recogida o entrega muy pronto.<br><br>Your order is going into production. We will confirm your pickup or delivery details shortly.`
+      : isPayNow
+        ? `Tu pago se completa en la página segura de Square. En cuanto el pago se confirme, tu orden entra a producción y te avisaremos los detalles de recogida o entrega.<br><br>Your payment is completed on Square's secure page. As soon as it is confirmed, your order goes into production and we will send your pickup or delivery details.`
+        : `Nuestro equipo verificará disponibilidad y te enviará un <strong style="color: #ffcc00;">link de pago seguro</strong> en menos de 24 horas por este correo o WhatsApp.<br><br>Our team will verify availability and send you a <strong style="color: #ffcc00;">secure payment link</strong> within 24 hours via email or WhatsApp.`;
+    const clientSteps = isDesign
+      ? `<li>Producimos tu orden / We produce your order</li><li>Te avisamos para recogida o entrega / We confirm pickup or delivery</li><li>Recoges o recibes tu orden / You pick up or receive your order</li>`
+      : isPayNow
+        ? `<li>Completas tu pago en Square / You complete your payment on Square</li><li>Producimos tu orden / We produce your order</li><li>Te avisamos para recogida o entrega / We confirm pickup or delivery</li>`
+        : `<li>Verificamos disponibilidad / We verify availability</li><li>Te enviamos el link de pago / We send your payment link</li><li>Confirmamos producción y entrega / We confirm production & delivery</li>`;
+
     // 2. Send Confirmation Email to Client - BEST EFFORT
     // NOTE: This only works once domain is verified in Resend.
     // Until then it only sends if client email = account owner email.
@@ -225,12 +254,10 @@ export async function POST(req: Request) {
             <div style="padding: 40px;">
               <h2 style="color: #ffcc00; font-size: 22px; margin-top: 0;">\u00a1Hola ${name}! / Hello ${name}!</h2>
               <p style="color: #cbd5e1; font-size: 15px; line-height: 1.7;">
-                <strong style="color: white;">Recibimos tu orden exitosamente.</strong><br>
-                We successfully received your order.
+                ${clientIntro}
               </p>
               <p style="color: #94a3b8; font-size: 14px; line-height: 1.7;">
-                Nuestro equipo verificar\u00e1 disponibilidad y te enviar\u00e1 un <strong style="color: #ffcc00;">link de pago seguro</strong> en menos de 24 horas por este correo o WhatsApp.<br><br>
-                Our team will verify availability and send you a <strong style="color: #ffcc00;">secure payment link</strong> within 24 hours via email or WhatsApp.
+                ${clientNext}
               </p>
               <div style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 24px; margin: 24px 0;">
                 <h3 style="color: #d90082; margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px;">Resumen / Summary</h3>
@@ -240,11 +267,7 @@ export async function POST(req: Request) {
               </div>
               <div style="border-left: 4px solid #d90082; padding-left: 20px; margin: 20px 0;">
                 <p style="color: white; font-weight: bold; margin: 0 0 8px; font-size: 14px;">\u00bfQu\u00e9 sigue? / What's next?</p>
-                <ol style="color: #94a3b8; font-size: 13px; line-height: 1.8; margin: 0; padding-left: 16px;">
-                  <li>Verificamos disponibilidad / We verify availability</li>
-                  <li>Te enviamos el link de pago / We send your payment link</li>
-                  <li>Confirmamos producci\u00f3n y entrega / We confirm production & delivery</li>
-                </ol>
+                <ol style="color: #94a3b8; font-size: 13px; line-height: 1.8; margin: 0; padding-left: 16px;">${clientSteps}</ol>
               </div>
               <p style="color: #475569; font-size: 12px; margin-top: 24px; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 20px;">
                 Preguntas: sales@magicprintsforyou.com | WhatsApp disponible<br>

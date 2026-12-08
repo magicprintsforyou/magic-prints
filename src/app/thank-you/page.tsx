@@ -66,6 +66,7 @@ export default function ThankYouPage() {
           name: name || 'Square customer',
           email,
           phone: '',
+          kind: 'design',
           needs: ['Design file for a Square Pay Now order'],
           notes: `Design uploaded AFTER Square payment. Product paid: ${product || '—'}. File name: ${file.name}. Match this file with the customer's Square payment by name, email, product and amount.`,
           fileUrls: [dataUrl],

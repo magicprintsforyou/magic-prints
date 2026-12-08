@@ -54,6 +54,9 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
   const [showSizeReference, setShowSizeReference] = useState<boolean>(true);
   const [payNotice, setPayNotice] = useState<string>('');
   const [isPaying, setIsPaying] = useState<boolean>(false);
+  const [payName, setPayName] = useState<string>('');
+  const [payEmail, setPayEmail] = useState<string>('');
+  const [payPhone, setPayPhone] = useState<string>('');
 
   const sizeReference = SIZE_REFERENCE_PRODUCTS.has(product.id)
     ? getSizeReference(selectedVariant?.size)
@@ -347,12 +350,22 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
             {/* Pay Now — direct Square checkout, alternative to the quote flow */}
             {SQUARE_LINKS[product.id] && !isRushOrder && (
               <div className="mt-6">
+                <div className="space-y-3 mb-4">
+                  <input type="text" value={payName} onChange={(e) => setPayName(e.target.value)} placeholder="Your name" className="w-full px-5 py-3.5 rounded-2xl border border-slate-200 bg-white text-sm font-medium text-slate-700 outline-none focus:border-[#d90082]" />
+                  <input type="email" value={payEmail} onChange={(e) => setPayEmail(e.target.value)} placeholder="Your email" className="w-full px-5 py-3.5 rounded-2xl border border-slate-200 bg-white text-sm font-medium text-slate-700 outline-none focus:border-[#d90082]" />
+                  <input type="tel" value={payPhone} onChange={(e) => setPayPhone(e.target.value)} placeholder="Your phone" className="w-full px-5 py-3.5 rounded-2xl border border-slate-200 bg-white text-sm font-medium text-slate-700 outline-none focus:border-[#d90082]" />
+                  <p className="text-xs font-medium text-slate-400 text-center">We match your design with your payment using these details, and we email you your confirmation.</p>
+                </div>
                 <button
                   type="button"
                   disabled={isPaying}
                   onClick={async () => {
                     if (!selectedFile) {
                       setPayNotice('Please upload your design file first (the upload box above) — we need it to start production as soon as you pay.');
+                      return;
+                    }
+                    if (!payName.trim() || !payEmail.includes('@') || !payPhone.trim()) {
+                      setPayNotice('Please add your name, email and phone above — we need them to match your design with your payment and to send your confirmation.');
                       return;
                     }
                     setPayNotice('');
@@ -369,21 +382,26 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                           console.warn('Pay Now artwork embed failed:', uploadErr);
                         }
                       }
-                      await fetch('/api/email', {
+                      const mailRes = await fetch('/api/email', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({
-                          name: `Square Pay Now — ${product.name}`,
-                          email: '',
-                          phone: '',
+                          name: payName.trim(),
+                          email: payEmail.trim(),
+                          phone: payPhone.trim(),
+                          kind: 'paynow',
                           needs: [product.name],
                           notes: `PAY NOW via Square. Product: ${product.name}. Size: ${selectedVariant?.size || '—'}. Total shown on website: $${totalPrice.toFixed(2)}. Artwork file name: ${selectedFile.name}. The design file is attached to this email when it is an image. The customer is paying through the Square link right now — match this file with the Square payment by product and amount.`,
                           fileUrls: artworkUrl ? [artworkUrl] : [],
                           cart: [],
                         }),
                       });
+                      if (!mailRes.ok) throw new Error('design email failed');
                     } catch (mailErr) {
                       console.warn('Pay Now design email failed:', mailErr);
+                      setPayNotice('We could not send your design to our team, so we did not open the payment page. Please try again, or send your design by WhatsApp instead.');
+                      setIsPaying(false);
+                      return;
                     }
                     setIsPaying(false);
                     window.open(SQUARE_LINKS[product.id], '_blank', 'noopener');
