@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { isDesignPreview } from '../lib/catalogPresentation';
 import { SQUARE_LINKS } from '../constants/squareLinks';
 import { useProducts } from '../context/ProductContext';
+import { ARTWORK_ACCEPT, ARTWORK_HELP, prepareArtworkFile } from '../lib/artworkFile';
 
 const SIZE_REFERENCE_IMAGES: Record<string, string> = {
   '5x3': '/images/backdrop-5x3-size-reference.jpg',
@@ -263,16 +264,18 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                         setSelectedFile(e.target.files[0]);
                       }
                     }}
-                    accept=".pdf,.ai,.psd,.jpg,.jpeg,.png,.eps"
+                    accept={ARTWORK_ACCEPT}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                   />
                   <Upload size={28} className="mb-3" />
                   <span className="font-bold truncate max-w-[200px]">
                     {selectedFile ? selectedFile.name : ('Upload Your File')}
                   </span>
-                  <span className="text-xs font-medium opacity-70 mt-1">.PDF, .AI, .PSD, .JPG (High Res)</span>
+                  <span className="text-xs font-medium opacity-70 mt-1">{ARTWORK_HELP}</span>
                 </label>
               </div>
+
+              {payNotice && <p className="text-xs font-bold text-[#d90082] text-center">{payNotice}</p>}
 
               {/* Rush Order Toggle */}
               <div 
@@ -310,31 +313,22 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 onClick={async () => {
                   if (selectedFile && onAddToCart && !isAdding) {
                     setIsAdding(true);
-                    // Retain the artwork itself (not just its name) so it can be
-                    // attached to the order email. Images go through uploadImage,
-                    // which compresses them to a small WebP data URL (or a storage
-                    // URL when storage is available). Oversized embeds are skipped
-                    // so the localStorage-persisted cart stays within quota.
-                    let artworkUrl: string | undefined;
-                    if (selectedFile.type.startsWith('image/')) {
-                      try {
-                        const url = await uploadImage(selectedFile, 'client-assets');
-                        if (url && (!url.startsWith('data:') || url.length <= 2000000)) {
-                          artworkUrl = url;
-                        }
-                      } catch (uploadErr) {
-                        console.warn('Artwork embed failed, keeping file name only:', uploadErr);
-                      }
+                    try {
+                      const artworkUrl = await prepareArtworkFile(selectedFile, uploadImage);
+                      setPayNotice('');
+                      onAddToCart(product, {
+                        variant: selectedVariant,
+                        material,
+                        isRushOrder,
+                        artworkName: selectedFile.name,
+                        artworkUrl
+                      });
+                      onClose();
+                    } catch (err: any) {
+                      setPayNotice(err?.message || 'We could not read that file. Please upload a smaller JPG, PNG or PDF.');
+                    } finally {
+                      setIsAdding(false);
                     }
-                    onAddToCart(product, {
-                      variant: selectedVariant,
-                      material,
-                      isRushOrder,
-                      artworkName: selectedFile.name,
-                      ...(artworkUrl ? { artworkUrl } : {})
-                    });
-                    setIsAdding(false);
-                    onClose();
                   }
                 }}
               >
@@ -371,17 +365,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                     setPayNotice('');
                     setIsPaying(true);
                     try {
-                      let artworkUrl: string | undefined;
-                      if (selectedFile.type.startsWith('image/')) {
-                        try {
-                          const url = await uploadImage(selectedFile, 'client-assets');
-                          if (url && (!url.startsWith('data:') || url.length <= 2000000)) {
-                            artworkUrl = url;
-                          }
-                        } catch (uploadErr) {
-                          console.warn('Pay Now artwork embed failed:', uploadErr);
-                        }
-                      }
+                      const artworkUrl = await prepareArtworkFile(selectedFile, uploadImage);
                       const mailRes = await fetch('/api/email', {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
@@ -391,15 +375,19 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                           phone: payPhone.trim(),
                           kind: 'paynow',
                           needs: [product.name],
-                          notes: `PAY NOW via Square. Product: ${product.name}. Size: ${selectedVariant?.size || '—'}. Total shown on website: $${totalPrice.toFixed(2)}. Artwork file name: ${selectedFile.name}. The design file is attached to this email when it is an image. The customer is paying through the Square link right now — match this file with the Square payment by product and amount.`,
-                          fileUrls: artworkUrl ? [artworkUrl] : [],
+                          notes: `PAY NOW via Square. Product: ${product.name}. Size: ${selectedVariant?.size || '—'}. Total shown on website: $${totalPrice.toFixed(2)}. Artwork file name: ${selectedFile.name}. The design file is attached to this email. The customer is paying through the Square link right now — match this file with the Square payment by product and amount.`,
+                          fileUrls: [artworkUrl],
+                          fileNames: [selectedFile.name],
                           cart: [],
                         }),
                       });
-                      if (!mailRes.ok) throw new Error('design email failed');
+                      const mailData = await mailRes.json().catch(() => null);
+                      if (!mailRes.ok || !Array.isArray(mailData?.attachedFiles) || mailData.attachedFiles.length !== 1) {
+                        throw new Error(mailData?.error || 'Your file was not attached, so payment was not opened. Please upload it again.');
+                      }
                     } catch (mailErr) {
                       console.warn('Pay Now design email failed:', mailErr);
-                      setPayNotice('We could not send your design to our team, so we did not open the payment page. Please try again, or send your design by WhatsApp instead.');
+                      setPayNotice((mailErr as any)?.message || 'We could not send your design to our team, so we did not open the payment page. Please try again, or send your design by WhatsApp instead.');
                       setIsPaying(false);
                       return;
                     }
@@ -410,9 +398,6 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 >
                   {isPaying ? 'Sending your design…' : 'Pay Now — Skip the Quote'}
                 </button>
-                {payNotice && (
-                  <p className="text-xs font-bold text-[#d90082] text-center mt-3">{payNotice}</p>
-                )}
                 <p className="text-xs font-medium text-slate-400 text-center mt-3">
                   Upload your design above first: it comes straight to us with your order, then you pay securely with Square and choose your size on the payment page.
                 </p>

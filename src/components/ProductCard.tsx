@@ -12,11 +12,9 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onViewD
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleAdd = () => {
-    if (!onAddToCart) return;
-    onAddToCart(product);
-    setJustAdded(true);
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = setTimeout(() => setJustAdded(false), 1800);
+    // Artwork is required: never add a product without the real file.
+    // The product window collects and verifies it before the cart.
+    if (onViewDetails) onViewDetails(product);
   };
   return (
     <div className="group bg-white rounded-[28px] border border-purple-100 overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300">
@@ -69,12 +67,12 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onViewD
            </div>
            <button
             onClick={handleAdd}
-            disabled={!onAddToCart}
+            disabled={!onViewDetails}
             className={`px-5 py-3.5 text-white rounded-full font-black text-[9px] tracking-widest transition-all active:scale-95 duration-500 shadow-lg ${
               justAdded
                 ? 'bg-emerald-600'
                 : 'bg-[#41137e] hover:bg-[#d90082]'
-            } ${!onAddToCart ? 'opacity-50 cursor-not-allowed' : ''}`}
+            } ${!onViewDetails ? 'opacity-50 cursor-not-allowed' : ''}`}
           >
             {justAdded ? 'ADDED ✓' : 'ADD TO QUOTE'}
           </button>
