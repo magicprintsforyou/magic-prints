@@ -48,7 +48,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const body = await req.json();
-    const { name, email, phone, company, eventDate, location, budget, promoCode, needs, notes, fileUrls, cart, cartTotal, deliveryMethod, shippingAddress, discountApplied, finalTotal, kind, deliveryFee, deliveryMinutes } = body;
+    const { name, email, phone, company, eventDate, location, budget, promoCode, needs, notes, fileUrls, fileNames, cart, cartTotal, deliveryMethod, shippingAddress, discountApplied, finalTotal, kind, deliveryFee, deliveryMinutes } = body;
 
     let cartHtml = '';
     if (Array.isArray(cart) && cart.length > 0) {
@@ -118,10 +118,10 @@ export async function POST(req: Request) {
     };
 
     const collectFile = (source: unknown, preferredName: string | undefined, fallbackBase: string) => {
-      if (typeof source !== 'string' || !source) return;
+      if (typeof source !== 'string' || !source) return null;
       if (source.startsWith('data:')) {
         const match = source.match(/^data:([^;,]*)?(;base64)?,([\s\S]*)$/);
-        if (!match) return;
+        if (!match) return null;
         const mime = match[1] || 'application/octet-stream';
         const ext = extensionFor(mime, preferredName);
         const filename = uniqueName(sanitizeFilename(
@@ -129,31 +129,49 @@ export async function POST(req: Request) {
         ));
         if (!match[2]) {
           skippedFiles.push(`${filename} (formato no compatible para adjuntar)`);
-          return;
+          return null;
         }
         const base64 = match[3].replace(/\s/g, '');
         if (base64.length > MAX_ATTACHMENT_BASE64_LENGTH) {
           skippedFiles.push(`${filename} (archivo demasiado grande para adjuntar)`);
-          return;
+          return null;
         }
+        if (!base64) return null;
         attachments.push({ filename, content: base64 });
         attachedNames.push(filename);
+        return filename;
       } else if (/^https?:\/\//i.test(source)) {
         // A real storage URL (Supabase) — a normal link works fine in Gmail.
         remoteFiles.push({ name: preferredName || fallbackBase, url: source });
       }
+      return null;
     };
 
+    // A named or uploaded artwork file must arrive as a real attachment.
+    // General contact forms with no cart and no files are unaffected.
+    const missingFiles: string[] = [];
     if (Array.isArray(fileUrls)) {
-      fileUrls.forEach((url: string, i: number) => collectFile(url, undefined, `inspiration-${i + 1}`));
+      fileUrls.forEach((url: string, i: number) => {
+        const wanted = Array.isArray(fileNames) ? fileNames[i] : undefined;
+        if (!collectFile(url, wanted, `inspiration-${i + 1}`)) missingFiles.push(wanted || `file ${i + 1}`);
+      });
     }
     if (Array.isArray(cart)) {
       cart.forEach((item: any, i: number) => {
         const cfg = item?.config;
-        if (cfg?.artworkUrl) {
-          collectFile(cfg.artworkUrl, cfg.artworkName, `artwork-${i + 1}`);
+        if (!cfg?.artworkName || !collectFile(cfg.artworkUrl, cfg.artworkName, `artwork-${i + 1}`)) {
+          missingFiles.push(cfg?.artworkName || item?.product?.name || `item ${i + 1}`);
         }
       });
+    }
+    if ((kind === 'paynow' || kind === 'design') && attachedNames.length === 0) {
+      missingFiles.push('design file');
+    }
+    if (missingFiles.length > 0) {
+      return NextResponse.json({
+        error: `We did not receive your file (${missingFiles.join(', ')}), so the order was not sent and no payment was opened. Please go back, upload a JPG, PNG, WebP or PDF up to 2 MB, and try again.`,
+        missingFiles,
+      }, { status: 400 });
     }
 
     const filesSectionHtml = (attachedNames.length > 0 || remoteFiles.length > 0 || skippedFiles.length > 0) ? `
@@ -296,7 +314,7 @@ export async function POST(req: Request) {
       });
     }
 
-    return NextResponse.json({ success: true, adminEmailId, clientEmailId });
+    return NextResponse.json({ success: true, adminEmailId, clientEmailId, attachedFiles: attachedNames });
   } catch (error: any) {
     console.error('Email API Error:', error);
     return NextResponse.json({ error: error.message }, { status: 500 });
