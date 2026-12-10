@@ -70,10 +70,12 @@ export default function ThankYouPage() {
           needs: ['Design file for a Square Pay Now order'],
           notes: `Design uploaded AFTER Square payment. Product paid: ${product || '—'}. File name: ${file.name}. Match this file with the customer's Square payment by name, email, product and amount.`,
           fileUrls: [dataUrl],
+          fileNames: [file.name],
           cart: [],
         }),
       });
-      if (!res.ok) throw new Error('send failed');
+      const data = await res.json().catch(() => null);
+      if (!res.ok || !Array.isArray(data?.attachedFiles) || data.attachedFiles.length !== 1) throw new Error(data?.error || 'send failed');
       setSent(true);
     } catch {
       setError('Something went wrong sending your file — please use email or WhatsApp below.');
