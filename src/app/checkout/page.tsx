@@ -19,7 +19,7 @@ export default function CheckoutPage() {
   const [phone, setPhone] = useState('');
   const [eventDate, setEventDate] = useState('');
   const [deliveryMethod, setDeliveryMethod] = useState('pickup');
-  const [shippingAddress, setShippingAddress] = useState('');
+  const [shippingAddress, setShippingAddress] = useState(''); const [deliveryFee, setDeliveryFee] = useState<number | null>(null); const [deliveryMinutes, setDeliveryMinutes] = useState<number | null>(null); const [deliveryQuoteState, setDeliveryQuoteState] = useState<'idle' | 'loading' | 'ok' | 'over' | 'error'>('idle');
   const [promoCode, setPromoCode] = useState('');
   const [notes, setNotes] = useState('');
 
@@ -53,10 +53,10 @@ export default function CheckoutPage() {
   }, [promoApplied, cartTotal]);
 
   const finalTotal = useMemo(() => {
-    return cartTotal - finalDiscount;
-  }, [cartTotal, finalDiscount]);
+    return cartTotal - finalDiscount + (deliveryMethod === 'delivery' && deliveryFee ? deliveryFee : 0);
+  }, [cartTotal, finalDiscount, deliveryMethod, deliveryFee]);
 
-  // Redirect to catalog if cart is empty and not in success state
+  const resetDeliveryQuote = () => { setDeliveryFee(null); setDeliveryMinutes(null); setDeliveryQuoteState('idle'); }; const calculateDelivery = async () => { if (!shippingAddress.trim()) return; setDeliveryQuoteState('loading'); try { const res = await fetch('/api/delivery-quote', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ address: shippingAddress }) }); const data = await res.json(); if (!res.ok) throw new Error(data?.error || 'Error'); setDeliveryMinutes(data.minutes); if (data.overRange) { setDeliveryFee(null); setDeliveryQuoteState('over'); } else { setDeliveryFee(data.fee); setDeliveryQuoteState('ok'); } } catch { setDeliveryFee(null); setDeliveryMinutes(null); setDeliveryQuoteState('error'); } }; // Redirect to catalog if cart is empty and not in success state
   useEffect(() => {
     if (cart.length === 0 && !success) {
       router.push('/products');
@@ -83,7 +83,7 @@ export default function CheckoutPage() {
         deliveryMethod,
         shippingAddress: (deliveryMethod === 'delivery' || deliveryMethod === 'shipping') ? shippingAddress : 'Store Pickup / Arlington DFW',
         promoCode: promoApplied ? promoCode : 'None',
-        notes: notes + (fileNames ? `\n\nArchivos de Arte / Artwork Files: ${fileNames}` : ''),
+        notes: notes + (fileNames ? `\n\nArchivos de Arte / Artwork Files: ${fileNames}` : '') + (deliveryMethod === 'delivery' && deliveryQuoteState === 'over' ? '\n\nDelivery over 60 min from the store: quote the delivery fee separately.' : '') + (deliveryMethod === 'delivery' && deliveryQuoteState !== 'ok' && deliveryQuoteState !== 'over' ? '\n\nDelivery fee was not calculated at checkout: confirm it manually.' : ''), deliveryFee: deliveryMethod === 'delivery' ? deliveryFee : null, deliveryMinutes: deliveryMethod === 'delivery' ? deliveryMinutes : null,
         cart,
         cartTotal,
         discountApplied: finalDiscount,
@@ -218,9 +218,9 @@ export default function CheckoutPage() {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold text-white/80 flex items-center gap-2"><Truck size={14}/> {language === 'en' ? 'Fulfillment Method' : 'Método de Entrega'}</label>
-                <select value={deliveryMethod} onChange={(e) => setDeliveryMethod(e.target.value)} className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all cursor-pointer">
+                <select value={deliveryMethod} onChange={(e) => { setDeliveryMethod(e.target.value); resetDeliveryQuote(); }} className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all cursor-pointer">
                   <option value="pickup">{language === 'en' ? 'Store Pickup (Arlington DFW)' : 'Pickup en Tienda (Arlington DFW)'}</option>
-                  <option value="delivery">{language === 'en' ? 'Local Delivery (by mileage)' : 'Delivery Local (por millaje)'}</option>
+                  <option value="delivery">{language === 'en' ? 'Local Delivery (automatic fee)' : 'Delivery Local (costo automático)'}</option>
                   <option value="shipping">{language === 'en' ? 'UPS Shipping (Flexible products)' : 'Envío UPS (Productos flexibles)'}</option>
                   <option value="express">{language === 'en' ? 'Fast Print (24-48h setup)' : 'Fast Print Exprés (24-48h)'}</option>
                 </select>
@@ -231,7 +231,7 @@ export default function CheckoutPage() {
             {(deliveryMethod === 'delivery' || deliveryMethod === 'shipping') && (
               <div className="space-y-2 animate-in slide-in-from-top duration-300">
                 <label className="text-sm font-bold text-white/80 flex items-center gap-2"><MapPin size={14}/> {language === 'en' ? 'Delivery or Shipping Address' : 'Dirección Completa de Envío / Entrega'}</label>
-                <textarea required value={shippingAddress} onChange={(e) => setShippingAddress(e.target.value)} rows={3} className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all" placeholder="123 Main St, Apt 4B, Arlington, TX 76011" />
+                <textarea required value={shippingAddress} onChange={(e) => { setShippingAddress(e.target.value); if (deliveryMethod === 'delivery') resetDeliveryQuote(); }} rows={3} className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all" placeholder="123 Main St, Apt 4B, Arlington, TX 76011" /> {deliveryMethod === 'delivery' && ( <div className="pt-2"> <button type="button" onClick={calculateDelivery} disabled={deliveryQuoteState === 'loading' || !shippingAddress.trim()} className="px-6 py-3 bg-[#ffcc00] text-black rounded-xl font-black text-xs uppercase tracking-widest hover:scale-[1.02] active:scale-95 transition-all disabled:opacity-50"> {deliveryQuoteState === 'loading' ? (language === 'en' ? 'Calculating...' : 'Calculando...') : (language === 'en' ? 'Calculate Delivery Fee' : 'Calcular Costo de Delivery')} </button> {deliveryQuoteState === 'ok' && deliveryFee !== null && ( <p className="text-green-400 font-bold text-sm pt-3"> {language === 'en' ? `Delivery fee: $${deliveryFee.toFixed(2)} (about ${deliveryMinutes} min from our store). It is already included in your total.` : `Costo de delivery: $${deliveryFee.toFixed(2)} (a unos ${deliveryMinutes} min de la tienda). Ya está incluido en tu total.`} </p> )} {deliveryQuoteState === 'over' && ( <p className="text-[#ffcc00] font-bold text-sm pt-3"> {language === 'en' ? 'Your address is over 60 minutes from our store, so delivery is quoted separately. Send your order and we will contact you with the delivery price.' : 'Tu dirección está a más de 60 minutos de la tienda, así que el delivery se cotiza aparte. Envía tu orden y te contactamos con el precio de entrega.'} </p> )} {deliveryQuoteState === 'error' && ( <p className="text-red-400 font-bold text-sm pt-3"> {language === 'en' ? 'We could not calculate the delivery fee for that address. Check the address and try again, or send the order and we will confirm the fee by email.' : 'No pudimos calcular el delivery para esa dirección. Revisa la dirección e inténtalo de nuevo, o envía la orden y te confirmamos el costo por correo.'} </p> )} </div> )}
               </div>
             )}
 
@@ -309,7 +309,7 @@ export default function CheckoutPage() {
                   <span>-${finalDiscount.toFixed(2)}</span>
                 </div>
               )}
-              <div className="flex justify-between items-center pt-6 text-xl font-black uppercase text-[#d90082] border-t border-white/10">
+              {deliveryMethod === 'delivery' && deliveryFee !== null && ( <div className="flex justify-between items-center text-gray-400"><span>Delivery:</span><span className="font-bold text-white">${deliveryFee.toFixed(2)}</span></div> )} <div className="flex justify-between items-center pt-6 text-xl font-black uppercase text-[#d90082] border-t border-white/10">
                 <span>Total Estimado / Estimated Total:</span>
                 <span className="text-2xl">${finalTotal.toFixed(2)}</span>
               </div>

@@ -48,7 +48,7 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const body = await req.json();
-    const { name, email, phone, company, eventDate, location, budget, promoCode, needs, notes, fileUrls, cart, cartTotal, deliveryMethod, shippingAddress, discountApplied, finalTotal, kind } = body;
+    const { name, email, phone, company, eventDate, location, budget, promoCode, needs, notes, fileUrls, cart, cartTotal, deliveryMethod, shippingAddress, discountApplied, finalTotal, kind, deliveryFee, deliveryMinutes } = body;
 
     let cartHtml = '';
     if (Array.isArray(cart) && cart.length > 0) {
@@ -81,7 +81,7 @@ export async function POST(req: Request) {
         
         <div style="text-align: right; font-size: 14px; color: #374151; line-height: 1.6;">
           <p><strong>Subtotal:</strong> $${cartTotal?.toFixed(2)}</p>
-          ${discountApplied > 0 ? `<p style="color: #10b981;"><strong>Descuento (5%):</strong> -$${discountApplied?.toFixed(2)}</p>` : ''}
+          ${discountApplied > 0 ? `<p style="color: #10b981;"><strong>Descuento (5%):</strong> -$${discountApplied?.toFixed(2)}</p>` : ''} ${typeof deliveryFee === 'number' ? `<p><strong>Delivery:</strong> $${deliveryFee.toFixed(2)}${deliveryMinutes ? ` (approx. ${deliveryMinutes} min drive from the store)` : ''}</p>` : ''}
           <p style="font-size: 18px; font-weight: bold; color: #cc004e; margin-top: 10px;">Total Estimado: $${(finalTotal || cartTotal)?.toFixed(2)}</p>
         </div>
 
