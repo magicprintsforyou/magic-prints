@@ -141,7 +141,7 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      localStorage.setItem('magic_prints_cart', JSON.stringify(cart));
+      try { localStorage.setItem('magic_prints_cart', JSON.stringify(cart)); } catch { /* cart stays in memory for this visit */ }
     }
   }, [cart]);
 
@@ -155,7 +155,7 @@ export const ProductProvider: React.FC<{ children: React.ReactNode }> = ({ child
       const unitPrice = basePrice + rushSurcharge;
 
       if (existing) {
-        return prev.map(item => item.id === itemId ? { ...item, quantity: item.quantity + 1 } : item);
+        return prev.map(item => item.id === itemId ? { ...item, config, price: unitPrice, quantity: item.quantity + 1 } : item);
       }
       
       return [...prev, {
