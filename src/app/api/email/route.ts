@@ -197,8 +197,8 @@ export async function POST(req: Request) {
             <p><strong>Phone:</strong> ${phone}</p>
             <p><strong>Company:</strong> ${company || 'N/A'}</p>
             <hr />
-            <p style="background: #fff4f9; padding: 10px; border-radius: 5px;"><strong>Event Date:</strong> ${eventDate}</p>
-            <p><strong>Location:</strong> ${location}</p>
+            <p style="background: #fff4f9; padding: 10px; border-radius: 5px;"><strong>Event Date:</strong> ${eventDate || 'N/A'}</p>
+            <p><strong>Location:</strong> ${location || shippingAddress || 'N/A'}</p>
             <p><strong>Presupuesto / Budget:</strong> ${budget || 'N/A'}</p>
             <p><strong>Código de Vendedor / Promo Code:</strong> ${promoCode || 'Ninguno / None'}</p>
             <p><strong>Needs:</strong> ${Array.isArray(needs) ? needs.join(', ') : needs}</p>
