@@ -24,7 +24,9 @@ export default function CheckoutPage() {
   const [notes, setNotes] = useState('');
 
   // Promo Code validation
-  const [promoApplied, setPromoApplied] = useState(false);
+  const [feedback, setFeedback]=useState("");
+  const [validating, setValidating]=useState(false);
+  useEffect(()=>{try{setPromoCode(sessionStorage.getItem("mp-match")||"")}catch{}},[]);
   const [discountValue, setDiscountValue] = useState(0);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
 
@@ -40,17 +42,21 @@ export default function CheckoutPage() {
     setSelectedFiles(prev => prev.filter((_, i) => i !== index));
   };
 
-  const applyPromo = () => {
-    if (promoCode.trim().length > 2) {
-      setPromoApplied(true);
-    } else {
-      alert(language === 'en' ? 'Please enter a valid code' : 'Por favor introduce un código válido');
-    }
+  const promoApplied=discountValue>0;
+  const applyPromo = async () => {
+    setFeedback("");
+    if(!email.trim()||!promoCode.trim()){setFeedback(language==="es"?"Indica correo y código.":"Enter your email and code.");return}
+    setValidating(true);
+    try{
+      const res=await fetch("/api/reward",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({action:"validate",email,code:promoCode})});
+      if(!res.ok)throw new Error();
+      const {rate}=await res.json();
+      if(rate===10||rate===5)setDiscountValue(rate);
+      else setFeedback(language==="es"?"Revisa el correo y el código. Para referidos, solicita verificación manual.":"Check your code and email. Ask us to confirm planner referrals manually.");
+    }catch{setFeedback(language==="es"?"Intenta de nuevo.":"Try again shortly.")}
+    finally{setValidating(false)}
   };
-
-  const finalDiscount = useMemo(() => {
-    return promoApplied ? (cartTotal * 0.05) : 0;
-  }, [promoApplied, cartTotal]);
+  const finalDiscount=Math.round(cartTotal*discountValue)/100;
 
   const finalTotal = useMemo(() => {
     return cartTotal - finalDiscount + (deliveryMethod === 'delivery' && deliveryFee ? deliveryFee : 0);
@@ -65,6 +71,8 @@ export default function CheckoutPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if(validating)return;
+    if(promoCode.trim()&&!promoApplied&&!feedback){await applyPromo();return;}
     setIsSubmitting(true);
 
     try {
@@ -85,7 +93,7 @@ export default function CheckoutPage() {
         eventDate,
         deliveryMethod,
         shippingAddress: (deliveryMethod === 'delivery' || deliveryMethod === 'shipping') ? shippingAddress : 'Store Pickup / Arlington DFW',
-        promoCode: promoApplied ? promoCode : 'None',
+        promoCode: promoCode.trim() || 'None',
         notes: notes + (fileNames ? `\n\nArchivos de Arte / Artwork Files: ${fileNames}` : '') + (deliveryMethod === 'delivery' && deliveryQuoteState === 'over' ? '\n\nDelivery over 60 min from the store: quote the delivery fee separately.' : '') + (deliveryMethod === 'delivery' && deliveryQuoteState !== 'ok' && deliveryQuoteState !== 'over' ? '\n\nDelivery fee was not calculated at checkout: confirm it manually.' : ''), deliveryFee: deliveryMethod === 'delivery' ? deliveryFee : null, deliveryMinutes: deliveryMethod === 'delivery' ? deliveryMinutes : null,
         cart,
         cartTotal,
@@ -107,6 +115,7 @@ export default function CheckoutPage() {
         throw new Error(result?.error || result?.details || 'Your design file was not attached, so the order was not sent. Please upload it again.');
       }
       
+      try{sessionStorage.removeItem("mp-match")}catch{}
       setSuccess(true);
       clearCart();
     } catch (err: any) {
@@ -169,7 +178,7 @@ export default function CheckoutPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-sm font-bold text-white/80 flex items-center gap-2"><Mail size={14}/> {language === 'en' ? 'Email Address' : 'Correo Electrónico'}</label>
-                <input required type="email" value={email} onChange={(e) => setEmail(e.target.value)} className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all" placeholder="hello@empresa.com" />
+                <input required type="email" value={email} disabled={validating} onChange={(e) => {setEmail(e.target.value);setDiscountValue(0);setFeedback("")}} className="w-full bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all" placeholder="hello@empresa.com" />
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-bold text-white/80 flex items-center gap-2"><Phone size={14}/> {language === 'en' ? 'WhatsApp / Phone' : 'Teléfono (WhatsApp)'}</label>
@@ -203,13 +212,14 @@ export default function CheckoutPage() {
 
             {/* Promo Code Validation */}
             <div className="space-y-2">
-              <label className="text-sm font-bold text-white/80 flex items-center gap-2"><Tag size={14}/> {language === 'en' ? 'Vendor or Planner Code' : 'Código de Vendedor o Planner (Opcional - 5%)'}</label>
+              <label className="text-sm font-bold text-white/80 flex items-center gap-2"><Tag size={14}/> {language === 'en' ? 'Discount or planner code' : 'Código de descuento o planner'}</label>
               <div className="flex gap-4">
-                <input type="text" value={promoCode} onChange={(e) => setPromoCode(e.target.value)} disabled={promoApplied} className="flex-grow bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all" placeholder="Ej. PLANNER5" />
-                <button type="button" onClick={applyPromo} disabled={promoApplied} className="px-6 bg-[#d90082]/10 border border-[#d90082]/20 hover:bg-[#d90082]/20 text-[#d90082] rounded-xl font-black text-xs uppercase tracking-widest transition-all">
+                <input type="text" value={promoCode} onChange={(e) => {setPromoCode(e.target.value);setDiscountValue(0);setFeedback("")}} disabled={validating} className="min-w-0 flex-grow bg-[#0f172a]/50 border border-white/10 rounded-xl px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-[#d90082]/50 focus:bg-[#0f172a] transition-all" placeholder="MAGIC10-…" />
+                <button type="button" onClick={applyPromo} disabled={promoApplied||validating} className="px-6 bg-[#d90082]/10 border border-[#d90082]/20 hover:bg-[#d90082]/20 text-[#d90082] rounded-xl font-black text-xs uppercase tracking-widest transition-all">
                   {promoApplied ? (language === 'en' ? 'Applied!' : '¡Aplicado!') : (language === 'en' ? 'Validate' : 'Validar')}
                 </button>
               </div>
+              <p role="status">{feedback}{discountValue===10?(language==="en"?"First order only. We verify before payment.":"Solo primera orden. Verificamos antes de cobrar."):""}</p>
             </div>
 
             {/* Notes */}
@@ -271,7 +281,7 @@ export default function CheckoutPage() {
               </div>
               {promoApplied && (
                 <div className="flex justify-between items-center text-green-400 font-bold">
-                  <span>{language === 'en' ? 'Referred Discount (5%):' : 'Descuento de Referido (5%):'}</span>
+                  <span>{language==='en'?'Discount':'Descuento'} ({discountValue}%):</span>
                   <span>-${finalDiscount.toFixed(2)}</span>
                 </div>
               )}

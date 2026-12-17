@@ -1,3 +1,4 @@
+import {rate} from "@/lib/studioReward";
 import { Resend } from 'resend';
 import { NextResponse } from 'next/server';
 
@@ -48,6 +49,17 @@ export async function POST(req: Request) {
 
     const resend = new Resend(apiKey);
     const body = await req.json();
+    let percent=0;
+    if(Array.isArray(body.cart)&&body.cart.length){
+      percent=rate(body.email,body.promoCode);
+      if(body.discountApplied>0&&!percent)return NextResponse.json({error:"Please validate your discount code."},{status:400});
+      const subtotal=body.cart.reduce((sum:number,item:{price:number;quantity:number})=>sum+item.price*item.quantity,0);
+      if(!Number.isFinite(subtotal)||subtotal<0)return NextResponse.json({error:"Invalid estimate"},{status:400});
+      body.cartTotal=subtotal;
+      body.discountApplied=Math.round(subtotal*percent)/100;
+      const delivery=body.deliveryMethod==="delivery"&&Number.isFinite(body.deliveryFee)?Math.max(0,body.deliveryFee):0;
+      body.finalTotal=subtotal-body.discountApplied+delivery;
+    }
     const { name, email, phone, company, eventDate, location, budget, promoCode, needs, notes, fileUrls, fileNames, cart, cartTotal, deliveryMethod, shippingAddress, discountApplied, finalTotal, kind, deliveryFee, deliveryMinutes } = body;
 
     let cartHtml = '';
@@ -81,7 +93,7 @@ export async function POST(req: Request) {
         
         <div style="text-align: right; font-size: 14px; color: #374151; line-height: 1.6;">
           <p><strong>Subtotal:</strong> $${cartTotal?.toFixed(2)}</p>
-          ${discountApplied > 0 ? `<p style="color: #10b981;"><strong>Descuento (5%):</strong> -$${discountApplied?.toFixed(2)}</p>` : ''} ${typeof deliveryFee === 'number' ? `<p><strong>Delivery:</strong> $${deliveryFee.toFixed(2)}${deliveryMinutes ? ` (approx. ${deliveryMinutes} min drive from the store)` : ''}</p>` : ''}
+          ${discountApplied > 0 ? `<p style="color: #10b981;"><strong>Descuento (${percent}%) ${percent===10?"· Verificar primera compra antes del cobro":""}:</strong> -$${discountApplied?.toFixed(2)}</p>` : ''} ${typeof deliveryFee === 'number' ? `<p><strong>Delivery:</strong> $${deliveryFee.toFixed(2)}${deliveryMinutes ? ` (approx. ${deliveryMinutes} min drive from the store)` : ''}</p>` : ''}
           <p style="font-size: 18px; font-weight: bold; color: #cc004e; margin-top: 10px;">Total Estimado: $${(finalTotal || cartTotal)?.toFixed(2)}</p>
         </div>
 
@@ -304,7 +316,7 @@ export async function POST(req: Request) {
     }
 
         // 3. Add to Audience (Marketing Automation)
-    if (process.env.RESEND_AUDIENCE_ID) {
+    if (body.marketingConsent === true && process.env.RESEND_AUDIENCE_ID) {
       await resend.contacts.create({
         email,
         firstName: name.split(' ')[0],
