@@ -11,7 +11,7 @@ import ProductModal from '@/components/ProductModal';
 import Logo from '@/components/Logo';
 import BespokeForm from '@/components/BespokeForm';
 import Reviews from '@/components/Reviews';
-import EmailCapture from '@/components/EmailCapture';
+import EmailCapture,{StudioFilms} from '@/components/EmailCapture';
 import { useLanguage } from '@/context/ProductContext';
 import { motion } from 'framer-motion';
 import { 
@@ -33,6 +33,7 @@ export default function Home() {
   }, []);
 
   useEffect(() => {
+    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
     const slideTimer = setInterval(() => {
       setCurrentSlide(prev => (prev + 1) % (t?.hero?.backgroundImages?.length || 1));
     }, 4000);
@@ -97,6 +98,7 @@ export default function Home() {
               <ShoppingBag className="w-6 h-6" /> {t?.nav?.productShop || 'Shop by Product'}
             </Link>
           </div>
+          <a href="#magic-match" className="inline-flex items-center gap-2 mt-7 py-3 text-[#ffdc56] font-black hover:underline"><Gift/>{language==="es"?"Juega y gana 10% en tu primera orden":"Play for 10% off your first order"}</a>
         </div>
       </section>
 
@@ -118,6 +120,8 @@ export default function Home() {
         </div>
       </section>
 
+      <StudioFilms/>
+      <EmailCapture/>
       {/* Two Primary Shopping Paths */}
       <section className="py-24 bg-[#0A0212] px-6 relative z-10">
         <div className="max-w-7xl mx-auto">
@@ -435,7 +439,7 @@ export default function Home() {
       <Reviews />
 
       {/* Email Capture Section */}
-      <EmailCapture />
+
 
       {selectedProduct && (
         <ProductModal
