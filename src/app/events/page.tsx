@@ -9,6 +9,10 @@ export default function EventsPage() {
   const { catalog, addToCart } = useProducts();
 
   const [selectedOccasion, setSelectedOccasion] = useState<string | null>(null);
+  React.useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("occasion");
+    if (requested && ["birthdays","weddings","babyshowers","corporate","churches","life","graduations"].includes(requested)) setSelectedOccasion(requested);
+  }, []);
   const [selectedTheme, setSelectedTheme] = useState<string | null>(null);
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
 
@@ -468,3 +472,4 @@ export default function EventsPage() {
     </div>
   );
 }
+

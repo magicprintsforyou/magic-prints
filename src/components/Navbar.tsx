@@ -77,13 +77,13 @@ const Navbar = () => {
           </Link>
 
           {/* Desktop Menu */}
-          <div className="hidden lg:flex items-center space-x-8">
+          <div className="hidden xl:flex items-center gap-4">
             {navLinks.map(nav => (
               <Link
                 key={nav.href}
                 href={nav.href}
-                className={`text-[10px] font-black tracking-[0.2em] transition-all relative py-2 ${pathname === nav.href
-                  ? 'text-[#d90082]'
+                className={`text-[10px] font-black tracking-[0.11em] transition-all relative py-2 ${pathname === nav.href
+                  ? (showBackground ? 'text-[#ac125d]' : 'text-[#ffbad3]')
                   : showBackground ? 'text-[#41137e] hover:text-[#d90082]' : 'text-white hover:text-[#ffcc00]'
                   }`}
               >
@@ -142,7 +142,7 @@ const Navbar = () => {
             {/* Mobile Menu Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`lg:hidden w-10 h-10 rounded-full flex items-center justify-center transition-all ${showBackground ? 'bg-[#41137e] text-white shadow-lg' : 'bg-white/10 text-white border border-white/20'
+              className={`xl:hidden w-10 h-10 rounded-full flex items-center justify-center transition-all ${showBackground ? 'bg-[#41137e] text-white shadow-lg' : 'bg-white/10 text-white border border-white/20'
                 }`}
             >
               {mobileMenuOpen ? (
@@ -159,14 +159,14 @@ const Navbar = () => {
 
       {/* Mobile Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-white border-t border-purple-50 animate-in slide-in-from-top duration-300 shadow-2xl">
+        <div className="xl:hidden bg-white border-t border-purple-50 animate-in slide-in-from-top duration-300 shadow-2xl">
           <div className="flex flex-col p-8 space-y-6">
             {navLinks.map(nav => (
               <Link
                 key={nav.href}
                 href={nav.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`text-left text-xs font-black tracking-[0.3em] py-4 border-b border-slate-50 ${pathname === nav.href ? 'text-[#d90082]' : 'text-[#41137e]'
+                className={`text-left text-xs font-black tracking-[0.3em] py-4 border-b border-slate-50 ${pathname === nav.href ? (showBackground ? 'text-[#ac125d]' : 'text-[#ffbad3]') : 'text-[#41137e]'
                   }`}
               >
                 {nav.label}
@@ -278,3 +278,4 @@ const Navbar = () => {
 };
 
 export default Navbar;
+
