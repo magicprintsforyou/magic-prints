@@ -5,7 +5,7 @@ import { ChatMessage } from '../types';
 import { useLanguage } from '../context/ProductContext';
 
 const AIAssistant: React.FC = () => {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -61,19 +61,21 @@ const AIAssistant: React.FC = () => {
   return (
     <>
       <button
+        aria-expanded={isOpen}
+        aria-label={language === "es" ? "Asistente virtual" : "AI assistant"}
         onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-8 right-8 w-16 h-16 bg-gradient-to-tr from-[#4B208C] to-[#D10074] text-white rounded-[24px] shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 z-50 transition-all duration-300 group"
+        className="fixed bottom-24 right-3 md:right-6 w-11 h-11 md:w-14 md:h-14 bg-gradient-to-tr from-[#4B208C] to-[#D10074] text-white rounded-[24px] shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 z-50 transition-all duration-300 group"
       >
         {isOpen ? (
           <span className="text-2xl font-black">×</span>
         ) : (
-          <span className="text-3xl group-hover:rotate-12 transition-transform">✨</span>
+          <span className="text-2xl md:text-3xl group-hover:rotate-12 transition-transform">✨</span>
         )}
-        <span className="absolute -top-2 -left-2 w-5 h-5 bg-cyan-400 rounded-full animate-ping opacity-75"></span>
+
       </button>
 
       {isOpen && (
-        <div className="fixed bottom-28 right-8 w-[90vw] md:w-[400px] h-[600px] bg-white rounded-[40px] shadow-[0_20px_60px_rgba(48,5,95,0.2)] border border-purple-50 flex flex-col overflow-hidden z-50 animate-in fade-in slide-in-from-bottom-8 duration-500">
+        <div className="fixed bottom-40 right-4 w-[90vw] md:w-[400px] h-[min(600px,65dvh)] bg-white rounded-[40px] shadow-[0_20px_60px_rgba(48,5,95,0.2)] border border-purple-50 flex flex-col overflow-hidden z-50 animate-in fade-in slide-in-from-bottom-8 duration-500">
           <div className="p-8 bg-[#30055F] text-white relative">
             <div className="absolute top-0 right-0 p-4 opacity-10 text-8xl">✨</div>
             <h3 className="font-black text-2xl tracking-tighter">{t?.ai?.assistant_title || 'Sparkle AI'}</h3>
@@ -133,3 +135,4 @@ const AIAssistant: React.FC = () => {
 };
 
 export default AIAssistant;
+
