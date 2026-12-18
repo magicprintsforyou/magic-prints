@@ -172,16 +172,6 @@ const INITIAL_CATEGORIZED_PRODUCTS = {
         price: 550.00,
         includes: ["1 Large Backdrop (8x8)", "2 Character Props (3ft)", "1 Custom Name Decal"],
         themes: ["barbie", "safari", "graduation"]
-      },
-      {
-        id: "grand-production-kit",
-        name: "Grand Production Kit",
-        category: "themedKits",
-        image: "https://images.unsplash.com/photo-1511578334221-d302cd91636d?q=80&w=2070&auto=format&fit=crop",
-        description: "A full museum-grade production for elite corporate and social events.",
-        price: 850.00,
-        includes: ["2 Giant Backdrop Panels", "3 Props of any size", "1 Large Floor Wrap (8x8)"],
-        themes: ["corporate", "wedding", "luxury party"]
       }
     ]
   },
