@@ -411,16 +411,6 @@ export const CATEGORIZED_PRODUCTS = {
         price: 550.00,
         includes: ["1 Large Backdrop (8x8)", "2 Character Props (3ft)", "1 Custom Name Decal"],
         themes: ["barbie", "safari", "graduation"]
-      },
-      {
-        id: "grand-production-kit",
-        name: "Grand Production Kit",
-        category: "Signature",
-        image: "/images/anand-karaj-combo.jpg",
-        description: "A full museum-grade production for elite corporate and social events.",
-        price: 850.00,
-        includes: ["2 Giant Backdrop Panels", "3 Props of any size", "1 Large Floor Wrap (8x8)"],
-        themes: ["corporate", "wedding", "luxury party"]
       }
     ]
   },
