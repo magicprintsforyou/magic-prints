@@ -14,7 +14,6 @@ export const SQUARE_LINKS: Record<string, string> = {
   "anand-karaj-welcome-backdrop-combo": "https://square.link/u/sbBXgDBK",
   "essential-kit": "https://square.link/u/IOVJKmNe",
   "deluxe-party-suite": "https://square.link/u/tKYJudeI",
-  "grand-production-kit": "https://square.link/u/VAblc1E6",
   "business-cards": "https://square.link/u/CgtyQbWY",
   "flyers": "https://square.link/u/IdXreNno",
   "postcards": "https://square.link/u/UknlGs09",
