@@ -17,11 +17,11 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onViewD
     if (onViewDetails) onViewDetails(product);
   };
   return (
-    <div className="group bg-white rounded-[28px] border border-purple-100 overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300">
+    <div className="group mp-card-3d bg-white rounded-[28px] border border-purple-100 overflow-hidden shadow-sm hover:shadow-xl transition-shadow duration-300">
       <button
         type="button"
         aria-label={`View ${product.name}`}
-        className="relative w-full aspect-square bg-[#f6f3f8] flex items-center justify-center overflow-hidden cursor-pointer p-3 focus-visible:outline-4 focus-visible:outline-[#d90082] focus-visible:outline-offset-[-4px]"
+        className={`relative w-full aspect-square bg-[#f6f3f8] flex items-center justify-center overflow-hidden cursor-pointer p-3 focus-visible:outline-4 focus-visible:outline-[#d90082] focus-visible:outline-offset-[-4px] ${product.id === 'folding-double-photo-panel' ? 'mp-fold-frame' : ''}`}
         onClick={() => onViewDetails && onViewDetails(product)}
       >
         <img 
@@ -29,7 +29,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onViewD
           alt={product.name}
           loading="lazy"
           decoding="async"
-          className="w-full h-full object-contain rounded-2xl"
+          className={`w-full h-full object-contain rounded-2xl ${product.id === 'folding-double-photo-panel' ? 'mp-fold-3d' : ''}`}
         />
         <div className="absolute top-5 left-5">
           <span className="px-3 py-1.5 bg-white/95 text-[10px] font-bold tracking-wide rounded-full text-[#41137e] shadow-sm uppercase border border-purple-100">
@@ -68,7 +68,7 @@ const ProductCard: React.FC<ProductCardProps> = ({ product, onAddToCart, onViewD
            <button
             onClick={handleAdd}
             disabled={!onViewDetails}
-            className={`px-5 py-3.5 text-white rounded-full font-black text-[9px] tracking-widest transition-all active:scale-95 duration-500 shadow-lg ${
+            className={`mp-btn-buy px-5 py-3.5 text-white rounded-full font-black text-[9px] tracking-widest transition-all active:scale-95 duration-500 shadow-lg ${
               justAdded
                 ? 'bg-emerald-600'
                 : 'bg-[#41137e] hover:bg-[#d90082]'
