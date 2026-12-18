@@ -7,6 +7,27 @@ import { isDesignPreview } from '../lib/catalogPresentation';
 import { SQUARE_LINKS } from '../constants/squareLinks';
 import { useProducts } from '../context/ProductContext';
 import { ARTWORK_ACCEPT, ARTWORK_HELP, prepareArtworkFile } from '../lib/artworkFile';
+import ArtworkPreview from './ArtworkPreview';
+
+// Frame aspect ratio (width / height) for the artwork preview. Catalog sizes
+// are written height × width ("7x4 ft" = 7 ft high × 4 ft wide), matching the
+// size-reference logic above. A single measurement ("2 ft") has no pair, so
+// the preview falls back to the image's own proportions.
+const getFrameRatio = (size?: string): number | null => {
+  if (!size) return null;
+  const pair = size.match(/(\d+(?:\.\d+)?)\s*(?:ft)?\s*[x×]\s*(\d+(?:\.\d+)?)/i);
+  if (!pair) return null;
+  const height = Number(pair[1]);
+  const width = Number(pair[2]);
+  return height > 0 ? width / height : null;
+};
+
+const isImageFile = (file: File | null): file is File =>
+  !!file && (/^image\/(jpeg|png|webp)$/.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name));
+
+// Cut outs are priced by the longest side of the figure; their catalog
+// variants are single measurements ("2 ft" … "6 ft").
+const CUTOUT_PRODUCT_ID = 'themed-props';
 
 const SIZE_REFERENCE_IMAGES: Record<string, string> = {
   '5x3': '/images/backdrop-5x3-size-reference.jpg',
@@ -196,8 +217,35 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
 
             <div className="space-y-8 flex-grow">
               
+              {/* Cut outs: price by the longest side of the figure */}
+              {product.id === CUTOUT_PRODUCT_ID && product.variants && product.variants.length > 0 && (
+                <div>
+                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Longest Side of Your Figure (Feet)</label>
+                  <div className="flex flex-wrap gap-2">
+                    {product.variants.map((v, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        aria-pressed={selectedVariant?.size === v.size}
+                        onClick={() => setSelectedVariant(v)}
+                        className={`rounded-full px-5 py-3 text-sm font-black transition-colors ${
+                          selectedVariant?.size === v.size
+                            ? 'bg-[#41137e] text-white'
+                            : 'bg-slate-50 border-2 border-slate-100 text-slate-600 hover:border-[#41137e]'
+                        }`}
+                      >
+                        {v.size} · ${v.price.toFixed(0)}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-[11px] font-medium text-slate-400">
+                    Cut outs are priced by the longest side of your figure — set that side here and the other side keeps the photo's proportions, never stretched.
+                  </p>
+                </div>
+              )}
+
               {/* Size Specification */}
-              {(product.variants && product.variants.length > 0) && (
+              {product.id !== CUTOUT_PRODUCT_ID && (product.variants && product.variants.length > 0) && (
                 <div>
                   <label htmlFor={`product-size-${product.id}`} className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Select Size (Inches / Feet)</label>
                   <div className="relative">
@@ -273,6 +321,13 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                   </span>
                   <span className="text-xs font-medium opacity-70 mt-1">{ARTWORK_HELP}</span>
                 </label>
+                {isImageFile(selectedFile) && (
+                  <ArtworkPreview
+                    file={selectedFile}
+                    ratio={getFrameRatio(selectedVariant?.size)}
+                    sizeLabel={selectedVariant?.size}
+                  />
+                )}
               </div>
 
               {payNotice && <p className="text-xs font-bold text-[#d90082] text-center">{payNotice}</p>}
