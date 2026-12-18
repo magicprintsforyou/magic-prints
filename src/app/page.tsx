@@ -1,5 +1,4 @@
 "use client";
-import AIInspirationMockup from '@/components/AIInspirationMockup';
 
 import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
@@ -23,7 +22,6 @@ export default function Home() {
   const { t, language } = useLanguage();
   const { catalog, addToCart } = useProducts();
   const [selectedProduct, setSelectedProduct] = useState<any | null>(null);
-  const [currentSlide, setCurrentSlide] = useState(0);
   const [showHeroLogo, setShowHeroLogo] = useState(true);
   const router = useRouter();
 
@@ -31,13 +29,6 @@ export default function Home() {
     const timer = setTimeout(() => setShowHeroLogo(false), 1500);
     return () => clearTimeout(timer);
   }, []);
-
-  useEffect(() => {
-    const slideTimer = setInterval(() => {
-      setCurrentSlide(prev => (prev + 1) % (t?.hero?.backgroundImages?.length || 1));
-    }, 4000);
-    return () => clearInterval(slideTimer);
-  }, [t?.hero?.backgroundImages]);
 
   const bestSellers = useMemo(() => {
     if (!catalog) return [];
@@ -61,11 +52,12 @@ export default function Home() {
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center bg-[#0A0212] overflow-hidden py-32">
         <div className="absolute inset-0">
-          {(t?.hero?.backgroundImages || []).map((img : string, idx : number) => (
-            <div key={idx} className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${idx === currentSlide ? 'opacity-40' : 'opacity-0'}`}>
-              <img src={img} className="w-full h-full object-cover scale-105" alt={`Hero Slide ${idx}`} />
-            </div>
-          ))}
+          {/* Main image: a real floor wrap printed and installed by Magic Prints (Fort Worth wedding) */}
+          <img
+            src="/images/events/wedding-floor-wrap-fort-worth.jpg"
+            className="w-full h-full object-cover scale-105 opacity-40"
+            alt={language === 'en' ? 'Custom dance floor wrap printed by Magic Prints for a Fort Worth wedding' : 'Piso personalizado impreso por Magic Prints para una boda en Fort Worth'}
+          />
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0212] via-[#0A0212]/30 to-[#0A0212]"></div>
         </div>
         <div className="relative z-10 text-center px-6 max-w-5xl mt-20">
@@ -76,6 +68,12 @@ export default function Home() {
           </div>
           <div className={`mb-10 transition-all duration-1000 delay-300 ${!showHeroLogo ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-10 h-0 overflow-hidden'}`}>
             <p className="font-script text-[40px] md:text-[60px] text-[#ffcc00] -rotate-2 drop-shadow-[0_0_15px_rgba(255,204,0,0.6)] leading-none mb-4">{t?.hero?.welcome || 'Welcome'}</p>
+          </div>
+          <div className="inline-flex items-center gap-3 px-5 py-2 rounded-full bg-white/10 border border-[#ffcc00]/40 backdrop-blur-md mb-8">
+            <span className="w-2 h-2 rounded-full bg-[#ffcc00] animate-pulse"></span>
+            <span className="text-[11px] md:text-xs font-black tracking-[0.25em] uppercase text-white">
+              {language === 'en' ? 'Arlington, TX · Ships Nationwide · Rush With Pre-Approval' : 'Arlington, TX · Envíos a todo EE. UU. · Rush con aprobación previa'}
+            </span>
           </div>
           <h1 className="text-5xl md:text-[100px] font-black text-white mb-8 tracking-tight leading-[0.8] uppercase italic drop-shadow-2xl">
             {t?.hero?.title || 'Magic'} <br />
@@ -97,6 +95,33 @@ export default function Home() {
               <ShoppingBag className="w-6 h-6" /> {t?.nav?.productShop || 'Shop by Product'}
             </Link>
           </div>
+          <div className="mt-14 flex flex-wrap justify-center gap-x-10 gap-y-3 text-white/85 text-sm font-bold">
+            <span className="inline-flex items-center gap-2"><Award className="text-[#ffcc00]" size={18} /> {language === 'en' ? '8+ years in events' : 'Más de 8 años en eventos'}</span>
+            <span className="inline-flex items-center gap-2"><Sparkles className="text-[#ffcc00]" size={18} /> {language === 'en' ? 'Designed, printed & set up by our own team' : 'Diseñado, impreso y montado por nuestro equipo'}</span>
+            <span className="inline-flex items-center gap-2"><Truck className="text-[#ffcc00]" size={18} /> {language === 'en' ? 'DFW delivery & installation available' : 'Delivery e instalación en DFW'}</span>
+          </div>
+        </div>
+        <div className="absolute bottom-6 right-6 z-10 hidden md:block">
+          <p className="px-4 py-2 rounded-full bg-black/45 backdrop-blur-md border border-white/15 text-[11px] font-bold text-white/90">
+            {language === 'en' ? 'In this photo: our wedding dance floor wrap — Fort Worth, TX' : 'En esta foto: nuestro piso de boda — Fort Worth, TX'}
+          </p>
+        </div>
+      </section>
+
+      {/* Trust band */}
+      <section className="bg-[#1a0b2e] border-y border-[#ffcc00]/25 px-6 py-8 relative z-10">
+        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {[
+            { big: '8+', small: language === 'en' ? 'Years in events' : 'Años en eventos' },
+            { big: 'DFW', small: language === 'en' ? 'Made in Arlington, TX' : 'Hecho en Arlington, TX' },
+            { big: 'USA', small: language === 'en' ? 'Ships nationwide, folded safe' : 'Envíos a todo EE. UU.' },
+            { big: '6–8h', small: language === 'en' ? 'Rush production, pre-approved' : 'Producción rush, con aprobación' },
+          ].map((s, i) => (
+            <div key={i}>
+              <span className="block text-3xl md:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#ffcc00] to-[#E8C578] tracking-tight">{s.big}</span>
+              <span className="block mt-1 text-[10px] md:text-[11px] font-black uppercase tracking-[0.25em] text-white/70">{s.small}</span>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -115,6 +140,104 @@ export default function Home() {
           <Link href="/quote" className="shrink-0 px-8 py-4 rounded-full bg-[#41137e] text-white font-black text-sm tracking-widest uppercase hover:scale-105 transition-all">
             Request Rush Approval
           </Link>
+        </div>
+      </section>
+
+      {/* Real setup video — real Magic Prints event work, no stock footage */}
+      <section className="py-24 bg-[#FDFDFD] px-6 relative z-10">
+        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-14 items-center">
+          <div>
+            <span className="text-[#d90082] font-black text-xs tracking-[0.3em] uppercase mb-4 block">
+              {language === 'en' ? 'Real work, real events' : 'Trabajo real, eventos reales'}
+            </span>
+            <h2 className="text-4xl md:text-6xl font-black text-[#41137e] uppercase tracking-tighter mb-6 leading-none">
+              {language === 'en' ? 'Watch a Real Setup' : 'Mira un montaje real'}
+            </h2>
+            <p className="text-lg text-slate-500 font-medium italic leading-relaxed mb-8">
+              {language === 'en'
+                ? 'This is our own work at a real client event — designed, printed and set up by our Arlington team. No stock photos, no borrowed work: what you see is what we make.'
+                : 'Este es nuestro trabajo en un evento real de un cliente: diseñado, impreso y montado por nuestro equipo de Arlington. Sin fotos de stock ni trabajo ajeno: lo que ves es lo que hacemos.'}
+            </p>
+            <Link
+              href="/products"
+              className="inline-flex items-center gap-4 bg-[#41137e] text-white px-10 py-5 rounded-full font-black text-xs tracking-widest uppercase hover:bg-[#d90082] transition-all duration-300 shadow-xl"
+            >
+              {language === 'en' ? 'Shop this look' : 'Compra este estilo'}
+              <ChevronRight className="w-4 h-4" />
+            </Link>
+          </div>
+          <div className="relative">
+            <div className="rounded-[40px] overflow-hidden shadow-2xl bg-[#0A0212] p-2">
+              <video
+                className="w-full h-full object-cover rounded-[32px] aspect-[4/3]"
+                src="/images/events/80th-birthday-decoration.mp4"
+                poster="/images/events/80th-birthday-backdrop-setup.jpg"
+                controls
+                playsInline
+                preload="none"
+              />
+            </div>
+            <div className="absolute -bottom-6 -left-6 px-6 py-4 bg-white rounded-3xl shadow-2xl border border-purple-50">
+              <span className="block text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                {language === 'en' ? 'Filmed at a real event' : 'Grabado en un evento real'}
+              </span>
+              <span className="block text-sm font-black text-[#41137e]">Magic Prints · Arlington, TX</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Shop by Collection — direct access to the catalog collections */}
+      <section className="py-24 bg-[#0A0212] px-6 relative z-10 overflow-hidden">
+        <div className="absolute top-0 left-1/3 w-96 h-96 bg-[#d90082]/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div className="max-w-7xl mx-auto relative">
+          <div className="text-center mb-14">
+            <span className="text-[#ffcc00] font-black text-xs tracking-[0.3em] uppercase mb-4 block">
+              {language === 'en' ? 'Curated for your occasion' : 'Elegido para tu ocasión'}
+            </span>
+            <h2 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tighter leading-none">
+              {language === 'en' ? 'Shop by Collection' : 'Compra por Colección'}
+            </h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {[
+              {
+                title: language === 'en' ? 'Weddings' : 'Bodas',
+                desc: language === 'en' ? 'Welcome signs, backdrops, seating charts and dance floor wraps for the big day.' : 'Letreros de bienvenida, backdrops, seating charts y pisos para el gran día.',
+                image: '/images/anand-karaj-combo.jpg',
+                href: '/products?collection=weddings',
+              },
+              {
+                title: language === 'en' ? 'Graduations' : 'Graduaciones',
+                desc: language === 'en' ? 'Photo boards, panel sets and cut outs that put your graduate in the spotlight.' : 'Photo boards, sets de paneles y figuras para que tu graduado sea el centro.',
+                image: '/images/events/graduation.jpg',
+                href: '/products?collection=graduations',
+              },
+              {
+                title: language === 'en' ? 'Branded Events' : 'Eventos de Marca',
+                desc: language === 'en' ? 'Step & repeats, banner stands, flags and full brand setups for companies and expos.' : 'Muros de prensa, banners, banderas y montajes de marca para empresas y expos.',
+                image: '/images/events/samoa-beauty-grand-opening.jpg',
+                href: '/products?collection=branded',
+              },
+            ].map((col, i) => (
+              <Link
+                key={i}
+                href={col.href}
+                className="group relative rounded-[36px] overflow-hidden aspect-[4/5] md:aspect-[3/4] shadow-2xl border border-white/10 hover:-translate-y-2 transition-all duration-500"
+              >
+                <img src={col.image} alt={col.title} className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A0212] via-[#0A0212]/35 to-transparent"></div>
+                <div className="absolute inset-x-0 bottom-0 p-8">
+                  <div className="w-12 h-1 bg-gradient-to-r from-[#ffcc00] to-[#d90082] rounded-full mb-4"></div>
+                  <h3 className="text-3xl font-black text-white uppercase tracking-tight mb-2">{col.title}</h3>
+                  <p className="text-white/75 font-medium leading-relaxed mb-5">{col.desc}</p>
+                  <span className="inline-flex items-center gap-3 text-[#ffcc00] font-black tracking-widest uppercase text-xs group-hover:gap-5 transition-all">
+                    {language === 'en' ? 'Shop the collection' : 'Ver la colección'} <ArrowRight size={16} />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
@@ -179,7 +302,7 @@ export default function Home() {
               { title: language === 'en' ? "Adult Birthdays" : "Cumpleaños de Adultos", image: "/images/photo-board-8871.jpg", icon: <PartyPopper className="text-white" size={20} /> },
               { title: language === 'en' ? "Baby Showers" : "Baby Showers", image: "/images/events/baby-shower-safari.jpg", icon: <Heart className="text-white" size={20} /> },
               { title: language === 'en' ? "Weddings" : "Bodas", image: "/images/events/wedding-floor-wrap-fort-worth.jpg", icon: <Sparkles className="text-white" size={20} /> },
-              { title: language === 'en' ? "Graduations" : "Graduaciones", image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=600", icon: <Award className="text-white" size={20} /> },
+              { title: language === 'en' ? "Graduations" : "Graduaciones", image: "/images/events/graduation.jpg", icon: <Award className="text-white" size={20} /> },
               { title: language === 'en' ? "Churches" : "Iglesias", image: "/images/photo-board-9671.jpg", icon: <MapPin className="text-white" size={20} /> },
               { title: language === 'en' ? "Corporate & Schools" : "Corporativos y Escuelas", image: "/images/events/samoa-beauty-storefront.jpg", icon: <Briefcase className="text-white" size={20} /> },
               { title: language === 'en' ? "Celebrations of Life" : "Memoriales / Vida", image: "/images/blog/memory-gallery.jpg", icon: <Clock className="text-white" size={20} /> }
@@ -279,7 +402,6 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="max-w-7xl mx-auto px-6"><AIInspirationMockup /></div>
       {/* The Magic Process */}
       <section className="py-32 bg-[#0A0212] px-6 rounded-t-[50px] md:rounded-t-[100px] rounded-b-[100px] relative overflow-hidden shadow-2xl z-20 border-t border-b border-white/5">
         <div className="absolute top-0 right-0 p-20 opacity-5 text-[200px] select-none pointer-events-none">✨</div>
@@ -383,7 +505,7 @@ export default function Home() {
             </div>
             <div className="relative">
               <div className="rounded-[60px] overflow-hidden shadow-2xl bg-[#41137e] p-2 aspect-[4/5]">
-                 <img src="https://images.unsplash.com/photo-1560179707-f14e90ef3623?q=80&w=2073&auto=format&fit=crop" className="w-full h-full object-cover rounded-[55px] opacity-80" alt="Material Lab" />
+                 <img src="/images/extra-large-samoa-8x8.jpg" className="w-full h-full object-cover rounded-[55px] opacity-80" alt={language === 'en' ? 'Extra large foam board backdrop printed by Magic Prints' : 'Backdrop gigante de foam board impreso por Magic Prints'} />
               </div>
               {/* Floating Badge */}
               <div className="absolute -bottom-10 -left-10 p-10 bg-white rounded-full shadow-2xl border border-purple-50 animate-soft-float">
