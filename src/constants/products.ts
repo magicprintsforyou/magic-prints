@@ -369,6 +369,18 @@ export const CATEGORIZED_PRODUCTS = {
         themes: ["graduation"]
       },
       {
+        id: "anand-karaj-welcome-set",
+        name: "Anand Karaj Welcome Set",
+        category: "Signature",
+        image: "/images/anand-karaj-welcome-set.jpg",
+        description: "A two-panel welcome set for your Anand Karaj ceremony: a 5 ft and a 6 ft board with elegant Sikh wedding artwork to greet your guests at the entrance. A beautiful first impression for your special day.",
+        price: 250.00,
+        variants: [
+          { size: "Set of 2 boards, 5 ft and 6 ft", price: 250.00 },
+        ],
+        themes: ["wedding"]
+      },
+      {
         id: "boards-balloon-arch-set",
         name: "Boards and Organic Balloon Arch Set",
         category: "Signature",
