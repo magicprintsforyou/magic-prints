@@ -5,7 +5,7 @@ import { Product, Variant } from '../types';
 import { motion, AnimatePresence } from 'framer-motion';
 import { isDesignPreview } from '../lib/catalogPresentation';
 import { SQUARE_LINKS } from '../constants/squareLinks';
-import { useProducts } from '../context/ProductContext';
+import { useProducts, useLanguage } from '../context/ProductContext';
 import { ARTWORK_ACCEPT, ARTWORK_HELP, prepareArtworkFile } from '../lib/artworkFile';
 import ArtworkPreview from './ArtworkPreview';
 
@@ -73,12 +73,46 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [isAdding, setIsAdding] = useState<boolean>(false);
   const { uploadImage } = useProducts();
+  const { language } = useLanguage();
+  const es = language === 'es';
   const [showSizeReference, setShowSizeReference] = useState<boolean>(true);
   const [payNotice, setPayNotice] = useState<string>('');
   const [isPaying, setIsPaying] = useState<boolean>(false);
   const [payName, setPayName] = useState<string>('');
   const [payEmail, setPayEmail] = useState<string>('');
   const [payPhone, setPayPhone] = useState<string>('');
+
+  // Cut outs: the customer picks the HEIGHT they want; the width comes from
+  // the real proportions of their uploaded photo. The price is based on the
+  // LONGEST of the two sides, rounded up to the next catalog size that covers
+  // it. If the longest side passes the largest catalog size (6 ft), there is
+  // no catalog price — the product goes to "Request a quote" instead.
+  const isCutout = product.id === CUTOUT_PRODUCT_ID;
+  const cutoutVariants = isCutout
+    ? [...(product.variants ?? [])].sort((a, b) => parseFloat(a.size) - parseFloat(b.size))
+    : [];
+  const [cutoutHeightFt, setCutoutHeightFt] = useState<number>(
+    () => parseFloat(product.variants?.[0]?.size || '2') || 2
+  );
+  const [artworkRatio, setArtworkRatio] = useState<number | null>(null);
+  const fmtFt = (n: number) => String(Math.round(n * 10) / 10);
+  const cutoutWidthFt = isCutout && artworkRatio ? cutoutHeightFt * artworkRatio : null;
+  const cutoutLongestFt = isCutout
+    ? (cutoutWidthFt ? Math.max(cutoutHeightFt, cutoutWidthFt) : cutoutHeightFt)
+    : null;
+  const cutoutPricedVariant = isCutout && cutoutLongestFt
+    ? cutoutVariants.find(v => parseFloat(v.size) >= cutoutLongestFt - 1e-9) ?? null
+    : null;
+  const cutoutNeedsQuote = isCutout && !!artworkRatio && !cutoutPricedVariant;
+
+  // Keep the selected variant (live price + cart) in sync with the catalog
+  // size that covers the cut out's longest side.
+  React.useEffect(() => {
+    if (isCutout && cutoutPricedVariant && selectedVariant?.size !== cutoutPricedVariant.size) {
+      setSelectedVariant(cutoutPricedVariant);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isCutout, cutoutPricedVariant?.size]);
 
   const sizeReference = SIZE_REFERENCE_PRODUCTS.has(product.id)
     ? getSizeReference(selectedVariant?.size)
@@ -254,30 +288,61 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
 
             <div className="space-y-8 flex-grow">
               
-              {/* Cut outs: price by the longest side of the figure */}
-              {product.id === CUTOUT_PRODUCT_ID && product.variants && product.variants.length > 0 && (
+              {/* Cut outs: pick a height; the width comes from the photo's real
+                  proportions and the price follows the LONGEST side. */}
+              {isCutout && cutoutVariants.length > 0 && (
                 <div>
-                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Longest Side of Your Figure (Feet)</label>
+                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">
+                    {es ? '¿Qué tan alta quieres tu figura?' : 'How Tall Do You Want Your Figure?'}
+                  </label>
                   <div className="flex flex-wrap gap-2">
-                    {product.variants.map((v, i) => (
-                      <button
-                        key={i}
-                        type="button"
-                        aria-pressed={selectedVariant?.size === v.size}
-                        onClick={() => setSelectedVariant(v)}
-                        className={`rounded-full px-5 py-3 text-sm font-black transition-colors ${
-                          selectedVariant?.size === v.size
-                            ? 'bg-[#41137e] text-white'
-                            : 'bg-slate-50 border-2 border-slate-100 text-slate-600 hover:border-[#41137e]'
-                        }`}
-                      >
-                        {v.size} · ${v.price.toFixed(0)}
-                      </button>
-                    ))}
+                    {cutoutVariants.map((v, i) => {
+                      const h = parseFloat(v.size);
+                      return (
+                        <button
+                          key={i}
+                          type="button"
+                          aria-pressed={cutoutHeightFt === h}
+                          onClick={() => setCutoutHeightFt(h)}
+                          className={`rounded-full px-5 py-3 text-sm font-black transition-colors ${
+                            cutoutHeightFt === h
+                              ? 'bg-[#41137e] text-white'
+                              : 'bg-slate-50 border-2 border-slate-100 text-slate-600 hover:border-[#41137e]'
+                          }`}
+                        >
+                          {v.size}
+                        </button>
+                      );
+                    })}
                   </div>
-                  <p className="mt-3 text-[11px] font-medium text-slate-400">
-                    Cut outs are priced by the longest side of your figure — set that side here and the other side keeps the photo's proportions, never stretched.
-                  </p>
+                  {artworkRatio && cutoutWidthFt ? (
+                    <div className="mt-4 rounded-2xl bg-[#F9F6FF] border border-purple-100 p-4 text-sm font-semibold text-slate-600 space-y-1">
+                      <p>
+                        {es ? 'Alto' : 'Height'}: <span className="text-[#41137e] font-black">{fmtFt(cutoutHeightFt)} ft</span>
+                        {' · '}
+                        {es ? 'Ancho según tu foto' : 'Width from your photo'}: <span className="text-[#41137e] font-black">{fmtFt(cutoutWidthFt)} ft</span>
+                      </p>
+                      {cutoutNeedsQuote ? (
+                        <p className="text-[#d90082] font-bold">
+                          {es
+                            ? `El lado más largo de tu figura mide ${fmtFt(cutoutLongestFt!)} ft y pasa el tamaño más grande del catálogo (6 ft). Este tamaño se cotiza a la medida: pide tu cotización y te damos el precio exacto.`
+                            : `Your figure's longest side measures ${fmtFt(cutoutLongestFt!)} ft, which passes our largest catalog size (6 ft). This size is quoted custom — request a quote and we will give you the exact price.`}
+                        </p>
+                      ) : (
+                        <p>
+                          {es
+                            ? `Se cobra por el lado más largo (${fmtFt(cutoutLongestFt!)} ft), al tamaño de catálogo que lo cubre: ${cutoutPricedVariant?.size} — $${cutoutPricedVariant?.price.toFixed(0)}.`
+                            : `Priced by its longest side (${fmtFt(cutoutLongestFt!)} ft) at the catalog size that covers it: ${cutoutPricedVariant?.size} — $${cutoutPricedVariant?.price.toFixed(0)}.`}
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <p className="mt-3 text-[11px] font-medium text-slate-400">
+                      {es
+                        ? 'Sube tu foto abajo y calculamos el ancho con sus proporciones reales, sin estirarla. El precio se basa en el lado más largo de la figura.'
+                        : 'Upload your photo below and we calculate the width from its real proportions — never stretched. The price is based on the longest side of your figure.'}
+                    </p>
+                  )}
                 </div>
               )}
 
@@ -422,6 +487,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                     onChange={(e) => {
                       if (e.target.files && e.target.files[0]) {
                         setSelectedFile(e.target.files[0]);
+                        setArtworkRatio(null);
                       }
                     }}
                     accept={ARTWORK_ACCEPT}
@@ -436,9 +502,14 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 {isImageFile(selectedFile) && (
                   <ArtworkPreview
                     file={selectedFile}
-                    ratio={getFrameRatio(selectedVariant?.size)}
-                    sizeLabel={selectedVariant?.size}
+                    ratio={isCutout ? null : getFrameRatio(selectedVariant?.size)}
+                    sizeLabel={
+                      isCutout && cutoutWidthFt
+                        ? `${fmtFt(cutoutHeightFt)} ft ${es ? 'de alto' : 'tall'} × ${fmtFt(cutoutWidthFt)} ft ${es ? 'de ancho' : 'wide'}`
+                        : selectedVariant?.size
+                    }
                     allowSecondPanel={product.category === 'Photo' || product.category === 'Backdrop' || product.id === 'themed-party-panel-set'}
+                    onNaturalRatio={setArtworkRatio}
                   />
                 )}
               </div>
@@ -469,6 +540,21 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
             </div>
 
             {/* Price & Action */}
+            {cutoutNeedsQuote ? (
+              <div className="mt-10 pt-8 border-t border-slate-100">
+                <p className="text-sm font-bold text-slate-600 mb-4">
+                  {es
+                    ? 'Este tamaño no tiene precio de catálogo porque el lado más largo pasa de 6 ft. Pide tu cotización y te damos el precio exacto, sin inventarlo.'
+                    : 'This size has no catalog price because its longest side passes 6 ft. Request a quote and we will give you the exact price.'}
+                </p>
+                <a
+                  href="/quote"
+                  className="block w-full py-5 text-center text-white rounded-full font-black text-sm tracking-widest uppercase transition-all shadow-xl bg-[#d90082] hover:bg-[#ff2a70]"
+                >
+                  {es ? 'Pedir cotización' : 'Request a Quote'}
+                </a>
+              </div>
+            ) : (
             <div className="mt-10 pt-8 border-t border-slate-100 flex items-center justify-between gap-6">
                <div className="flex flex-col">
                   <span className="text-[10px] font-black text-slate-400 tracking-[0.3em] uppercase mb-1">Total Configuration</span>
@@ -503,6 +589,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 {selectedFile ? (isAdding ? 'Uploading…' : 'Finalize Quote') : ('Upload File First')}
               </button>
             </div>
+            )}
 
             {isRushOrder && (
               <p className="text-xs font-bold text-[#ff2a70] text-center mt-6">
@@ -510,7 +597,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
               </p>
             )}
             {/* Pay Now — direct Square checkout, alternative to the quote flow */}
-            {SQUARE_LINKS[product.id] && !isRushOrder && (
+            {SQUARE_LINKS[product.id] && !isRushOrder && !cutoutNeedsQuote && (
               <div className="mt-6">
                 <div className="space-y-3 mb-4">
                   <input type="text" value={payName} onChange={(e) => setPayName(e.target.value)} placeholder="Your name" className="w-full px-5 py-3.5 rounded-2xl border border-slate-200 bg-white text-sm font-medium text-slate-700 outline-none focus:border-[#d90082]" />
