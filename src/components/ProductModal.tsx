@@ -7,6 +7,27 @@ import { isDesignPreview } from '../lib/catalogPresentation';
 import { SQUARE_LINKS } from '../constants/squareLinks';
 import { useProducts } from '../context/ProductContext';
 import { ARTWORK_ACCEPT, ARTWORK_HELP, prepareArtworkFile } from '../lib/artworkFile';
+import ArtworkPreview from './ArtworkPreview';
+
+// Frame aspect ratio (width / height) for the artwork preview. Catalog sizes
+// are written height × width ("7x4 ft" = 7 ft high × 4 ft wide), matching the
+// size-reference logic above. A single measurement ("2 ft") has no pair, so
+// the preview falls back to the image's own proportions.
+const getFrameRatio = (size?: string): number | null => {
+  if (!size) return null;
+  const pair = size.match(/(\d+(?:\.\d+)?)\s*(?:ft)?\s*[x×]\s*(\d+(?:\.\d+)?)/i);
+  if (!pair) return null;
+  const height = Number(pair[1]);
+  const width = Number(pair[2]);
+  return height > 0 ? width / height : null;
+};
+
+const isImageFile = (file: File | null): file is File =>
+  !!file && (/^image\/(jpeg|png|webp)$/.test(file.type) || /\.(jpe?g|png|webp)$/i.test(file.name));
+
+// Cut outs are priced by the longest side of the figure; their catalog
+// variants are single measurements ("2 ft" … "6 ft").
+const CUTOUT_PRODUCT_ID = 'themed-props';
 
 const SIZE_REFERENCE_IMAGES: Record<string, string> = {
   '5x3': '/images/backdrop-5x3-size-reference.jpg',
@@ -103,11 +124,11 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
 
           {/* Image Section */}
           <div className="w-full md:w-1/2 bg-slate-50 flex flex-col p-4 sm:p-8 shrink-0">
-            <div className="relative flex h-[260px] w-full min-h-0 items-center justify-center sm:h-[300px] md:h-auto md:flex-1">
+            <div className={`relative flex h-[260px] w-full min-h-0 items-center justify-center sm:h-[300px] md:h-auto md:flex-1 ${product.id === 'folding-double-photo-panel' && !showSizeReference ? 'mp-fold-frame' : ''}`}>
               <img
                 src={displayedImage}
                 alt={showSizeReference && sizeReference ? `${product.name}, illustrative ${sizeReference.label} size reference` : product.name}
-                className="max-w-full max-h-full object-contain"
+                className={`max-w-full max-h-full object-contain ${product.id === 'folding-double-photo-panel' && !showSizeReference ? 'mp-fold-3d' : ''}`}
               />
               <div className="absolute top-2 left-2">
                 <span className="px-4 py-2 bg-white/90 backdrop-blur-md text-[10px] font-black tracking-[0.2em] rounded-full text-[#41137e] uppercase shadow-sm">
@@ -196,8 +217,35 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
 
             <div className="space-y-8 flex-grow">
               
+              {/* Cut outs: price by the longest side of the figure */}
+              {product.id === CUTOUT_PRODUCT_ID && product.variants && product.variants.length > 0 && (
+                <div>
+                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Longest Side of Your Figure (Feet)</label>
+                  <div className="flex flex-wrap gap-2">
+                    {product.variants.map((v, i) => (
+                      <button
+                        key={i}
+                        type="button"
+                        aria-pressed={selectedVariant?.size === v.size}
+                        onClick={() => setSelectedVariant(v)}
+                        className={`rounded-full px-5 py-3 text-sm font-black transition-colors ${
+                          selectedVariant?.size === v.size
+                            ? 'bg-[#41137e] text-white'
+                            : 'bg-slate-50 border-2 border-slate-100 text-slate-600 hover:border-[#41137e]'
+                        }`}
+                      >
+                        {v.size} · ${v.price.toFixed(0)}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="mt-3 text-[11px] font-medium text-slate-400">
+                    Cut outs are priced by the longest side of your figure — set that side here and the other side keeps the photo's proportions, never stretched.
+                  </p>
+                </div>
+              )}
+
               {/* Size Specification */}
-              {(product.variants && product.variants.length > 0) && (
+              {product.id !== CUTOUT_PRODUCT_ID && (product.variants && product.variants.length > 0) && (
                 <div>
                   <label htmlFor={`product-size-${product.id}`} className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Select Size (Inches / Feet)</label>
                   <div className="relative">
@@ -247,6 +295,35 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 </div>
               </div>
 
+              {/* Foam thickness comparison — Extra Large backdrop only */}
+              {product.id === 'extra-large-foam-backdrop' && (
+                <div>
+                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Choose your foam thickness</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <figure className="rounded-3xl bg-[#F9F6FF] border border-purple-100 p-3">
+                      <img
+                        src="/images/foam-thin-316.jpg"
+                        alt="Regular foam board edge, 3/16 inch thick"
+                        className="w-full h-36 object-cover rounded-2xl mb-3"
+                      />
+                      <figcaption className="text-center text-xs font-bold text-slate-600">
+                        Regular foam — 3/16 in
+                      </figcaption>
+                    </figure>
+                    <figure className="rounded-3xl bg-[#F9F6FF] border border-purple-100 p-3">
+                      <img
+                        src="/images/foam-thick-12.jpg"
+                        alt="Thick foam board edge, 1/2 inch thick"
+                        className="w-full h-36 object-cover rounded-2xl mb-3"
+                      />
+                      <figcaption className="text-center text-xs font-bold text-slate-600">
+                        Thick foam — 1/2 in, stronger and more durable
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              )}
+
               {/* File Upload Mandatory */}
               <div>
                 <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Print Artwork (Required)</label>
@@ -273,6 +350,14 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                   </span>
                   <span className="text-xs font-medium opacity-70 mt-1">{ARTWORK_HELP}</span>
                 </label>
+                {isImageFile(selectedFile) && (
+                  <ArtworkPreview
+                    file={selectedFile}
+                    ratio={getFrameRatio(selectedVariant?.size)}
+                    sizeLabel={selectedVariant?.size}
+                    allowSecondPanel={product.category === 'Photo' || product.category === 'Backdrop' || product.id === 'themed-party-panel-set'}
+                  />
+                )}
               </div>
 
               {payNotice && <p className="text-xs font-bold text-[#d90082] text-center">{payNotice}</p>}
@@ -307,7 +392,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                   <span className="text-5xl font-black text-[#00bff3] tracking-tighter">${totalPrice.toFixed(2)}</span>
                </div>
                <button 
-                className={`flex-grow py-5 text-white rounded-full font-black text-sm tracking-widest uppercase transition-all shadow-xl flex items-center justify-center gap-2 ${
+                className={`mp-btn-buy flex-grow py-5 text-white rounded-full font-black text-sm tracking-widest uppercase transition-all shadow-xl flex items-center justify-center gap-2 ${
                   selectedFile ? 'bg-[#d90082] hover:bg-[#ff2a70] hover:scale-105 active:scale-95' : 'bg-slate-300 cursor-not-allowed'
                 }`}
                 onClick={async () => {

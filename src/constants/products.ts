@@ -77,6 +77,69 @@ export const CATEGORIZED_PRODUCTS = {
         ]
       },
       {
+        id: "extra-large-foam-backdrop",
+        name: "Extra Large Foam Board Backdrop",
+        category: "Backdrop",
+        image: "/images/extra-large-samoa-8x8.jpg",
+        description: "A giant backdrop made from joined panels, printed with your own photo or design. Choose regular thin foam or thick foam in Regular or Premium for better colors and greater durability. Stand included, for indoor use, and it ships folded nationwide.",
+        themes: ["wedding", "birthday", "corporate", "quinceanera", "graduation"],
+        price: 240.00,
+        variants: [
+          { size: "5x5 ft", price: 240.00 },
+          { size: "6x6 ft", price: 260.00 },
+          { size: "7x7 ft", price: 300.00 },
+          { size: "8x8 ft", price: 320.00 },
+          { size: "8x12 ft", price: 590.00 },
+          { size: "4x8 ft panel — Thick Foam Regular", price: 280.00 },
+          { size: "4x8 ft panel — Thick Foam Premium", price: 307.00 },
+          { size: "8x8 ft (2 panels) — Thick Foam Regular", price: 424.00 },
+          { size: "8x8 ft (2 panels) — Thick Foam Premium", price: 605.00 },
+          { size: "8x12 ft (3 panels) — Thick Foam Regular", price: 510.00 },
+          { size: "8x12 ft (3 panels) — Thick Foam Premium", price: 663.00 },
+          { size: "8x16 ft (4 panels) — Thick Foam Regular", price: 633.00 },
+          { size: "8x16 ft (4 panels) — Thick Foam Premium", price: 837.00 },
+        ]
+      },
+      {
+        id: "rodeo-entrance-arch",
+        name: "Rodeo Entrance Arch",
+        category: "Backdrop",
+        image: "/images/rodeo-entrance-arch.jpg",
+        description: "A grand entrance arch made of two joined foam board panels with your rodeo or western design. It frames the doorway of the party and makes the perfect first photo spot for your guests. Stand included, for indoor use.",
+        themes: ["birthday", "rodeo", "western", "kids party"],
+        price: 300.00,
+        variants: [
+          { size: "7x7 ft", price: 300.00 },
+          { size: "8x8 ft", price: 320.00 },
+        ]
+      },
+      {
+        id: "rodeo-barn-backdrop",
+        name: "Rodeo Barn Backdrop",
+        category: "Backdrop",
+        image: "/images/rodeo-barn-backdrop.jpg",
+        description: "A pink barn backdrop built from two joined foam board panels, personalized with the birthday name and age. A sweet western backdrop for rodeo, farm and cowgirl parties. Stand included, for indoor use.",
+        themes: ["birthday", "rodeo", "western", "kids party"],
+        price: 300.00,
+        variants: [
+          { size: "7x7 ft", price: 300.00 },
+          { size: "8x8 ft", price: 320.00 },
+        ]
+      },
+      {
+        id: "folding-double-photo-panel",
+        name: "Folding Double Photo Panel",
+        category: "Photo",
+        image: "/images/folding-double-panel.jpg",
+        description: "Two tall photo boards joined together into one folding piece, printed on both sides with your photos. Upload your photo and see a preview of how it looks before you order. Folds flat for transport and stands tall at your event.",
+        themes: ["birthday", "wedding", "corporate"],
+        price: 300.00,
+        variants: [
+          { size: "7 ft (two joined boards)", price: 300.00 },
+          { size: "8 ft (two joined boards)", price: 320.00 },
+        ]
+      },
+      {
         id: "adhesive-vinyl-backdrop",
         name: "Adhesive Vinyl Backdrop",
         category: "Backdrop",
@@ -280,6 +343,54 @@ export const CATEGORIZED_PRODUCTS = {
         price: 240.00,
         includes: ["1 Welcome Sign (5 ft tall x 3.5 ft wide)", "1 Backdrop (6x4 ft)", "Stands Included"],
         themes: ["wedding", "sikh wedding", "anand karaj"]
+      },
+      {
+        id: "themed-party-panel-set",
+        name: "Themed Party Panel Set",
+        category: "Signature",
+        image: "/images/party-panel-set.jpg",
+        description: "A set of two shaped foam panels, one 6 ft and one 7 ft tall, plus a mini cut out on top. Fully personalized with the name and age, designed around your child's birthday theme.",
+        price: 295.00,
+        variants: [
+          { size: "Set: 6 ft panel + 7 ft panel + mini cut out", price: 295.00 },
+        ],
+        themes: ["birthday"]
+      },
+      {
+        id: "graduation-panel-set-6ft",
+        name: "Graduation Panel Set",
+        category: "Signature",
+        image: "/images/graduation-panel-set.jpg",
+        description: "A set of two 6 ft photo boards printed with your graduate's portraits, plus a matching mini board. A complete display for graduation parties and photo areas, ready to stand at the entrance or behind the cake table.",
+        price: 250.00,
+        variants: [
+          { size: "Set of 2 boards, 6 ft each", price: 250.00 },
+        ],
+        themes: ["graduation"]
+      },
+      {
+        id: "anand-karaj-welcome-set",
+        name: "Anand Karaj Welcome Set",
+        category: "Signature",
+        image: "/images/anand-karaj-welcome-set.jpg",
+        description: "A two-panel welcome set for your Anand Karaj ceremony: a 5 ft and a 6 ft board with elegant Sikh wedding artwork to greet your guests at the entrance. A beautiful first impression for your special day.",
+        price: 250.00,
+        variants: [
+          { size: "Set of 2 boards, 5 ft and 6 ft", price: 250.00 },
+        ],
+        themes: ["wedding"]
+      },
+      {
+        id: "boards-balloon-arch-set",
+        name: "Boards and Organic Balloon Arch Set",
+        category: "Signature",
+        image: "/images/boards-balloon-arch-set.jpg",
+        description: "A full event set: custom printed backdrop boards finished with an organic balloon arch in your colors. A complete, ready-made photo area for corporate events, awareness days and brand celebrations. Delivery and installation are additional.",
+        price: 780.00,
+        variants: [
+          { size: "Backdrop boards with organic balloon arch", price: 780.00 },
+        ],
+        themes: ["corporate"]
       },
       {
         id: "essential-kit",

@@ -152,3 +152,114 @@
   75% { transform: translateX(5px); }
 }
 .animate-shake { animation: shake 0.2s ease-in-out 0s 2; }
+
+/* Light 3D touches (CSS only, design/palette/type unchanged) */
+.mp-card-3d {
+  transition: transform 0.45s ease, box-shadow 0.45s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .mp-card-3d:hover {
+    transform: perspective(900px) rotateX(2deg) rotateY(-2.5deg) translateY(-4px);
+    box-shadow: 0 24px 48px -12px rgba(65, 19, 126, 0.28);
+  }
+}
+.mp-fold-frame {
+  perspective: 1100px;
+}
+.mp-fold-3d {
+  transform: rotateY(-7deg) rotateX(1deg);
+  box-shadow: 18px 24px 40px -18px rgba(65, 19, 126, 0.35);
+  border-radius: 1rem;
+}
+.mp-btn-buy {
+  transition: transform 0.18s ease, box-shadow 0.25s ease;
+}
+.mp-btn-buy:hover {
+  box-shadow: 0 14px 28px -10px rgba(217, 0, 130, 0.45);
+}
+.mp-btn-buy:active {
+  transform: scale(0.96);
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-card-3d,
+  .mp-btn-buy {
+    transition: none;
+  }
+  .mp-card-3d:hover {
+    transform: none;
+  }
+  .mp-fold-3d {
+    transform: none;
+  }
+}
+
+/* "See it mounted" scene (CSS only, site palette) */
+.mp-mounted-scene {
+  perspective: 1400px;
+  background: #1c0636;
+  cursor: grab;
+}
+.mp-mounted-scene:active {
+  cursor: grabbing;
+}
+.mp-mounted-wall {
+  position: absolute;
+  inset: 0 0 30% 0;
+  background: radial-gradient(120% 90% at 50% 0%, #57249e 0%, #41137e 55%, #2a0a52 100%);
+}
+.mp-mounted-floor {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  background: linear-gradient(180deg, #6b3fb8 0%, #3a1470 45%, #1c0636 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+}
+.mp-mounted-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 10vh;
+}
+.mp-mounted-rotor {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.mp-mounted-panel {
+  height: clamp(230px, 54vh, 520px);
+  background: #fff;
+  padding: 6px;
+  border-radius: 6px;
+  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.55);
+  -webkit-box-reflect: below 6px linear-gradient(transparent 62%, rgba(255, 255, 255, 0.16));
+}
+.mp-mounted-fold-left {
+  transform: rotateY(14deg);
+  transform-origin: right center;
+}
+.mp-mounted-fold-right {
+  transform: rotateY(-14deg);
+  transform-origin: left center;
+}
+@keyframes mp-mounted-sway {
+  0%, 100% { transform: rotateY(-8deg); }
+  50% { transform: rotateY(8deg); }
+}
+.mp-mounted-sway {
+  animation: mp-mounted-sway 7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-mounted-sway {
+    animation: none;
+  }
+  .mp-mounted-panel {
+    -webkit-box-reflect: none;
+  }
+}
