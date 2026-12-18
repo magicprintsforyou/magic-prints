@@ -13,11 +13,14 @@ interface ArtworkPreviewProps {
   sizeLabel?: string;
   // Panel/board products can also preview a second matching panel.
   allowSecondPanel?: boolean;
+  // Reports the uploaded image's real proportions (width / height) so the
+  // product window can compute derived sizes (e.g. cut-out longest side).
+  onNaturalRatio?: (ratio: number) => void;
 }
 
 const clamp = (v: number) => Math.max(-50, Math.min(50, v));
 
-const ArtworkPreview: React.FC<ArtworkPreviewProps> = ({ file, ratio, sizeLabel, allowSecondPanel = false }) => {
+const ArtworkPreview: React.FC<ArtworkPreviewProps> = ({ file, ratio, sizeLabel, allowSecondPanel = false, onNaturalRatio }) => {
   const [url, setUrl] = useState<string>('');
   const [naturalRatio, setNaturalRatio] = useState<number | null>(null);
   const [mode, setMode] = useState<'fill' | 'fit'>('fill');
@@ -93,7 +96,11 @@ const ArtworkPreview: React.FC<ArtworkPreviewProps> = ({ file, ratio, sizeLabel,
           draggable={false}
           onLoad={(e) => {
             const img = e.currentTarget;
-            if (img.naturalHeight > 0) setNaturalRatio(img.naturalWidth / img.naturalHeight);
+            if (img.naturalHeight > 0) {
+              const r = img.naturalWidth / img.naturalHeight;
+              setNaturalRatio(r);
+              onNaturalRatio?.(r);
+            }
           }}
           className="absolute inset-0 h-full w-full select-none"
           style={{
