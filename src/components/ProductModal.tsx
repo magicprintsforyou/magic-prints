@@ -124,11 +124,11 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
 
           {/* Image Section */}
           <div className="w-full md:w-1/2 bg-slate-50 flex flex-col p-4 sm:p-8 shrink-0">
-            <div className="relative flex h-[260px] w-full min-h-0 items-center justify-center sm:h-[300px] md:h-auto md:flex-1">
+            <div className={`relative flex h-[260px] w-full min-h-0 items-center justify-center sm:h-[300px] md:h-auto md:flex-1 ${product.id === 'folding-double-photo-panel' && !showSizeReference ? 'mp-fold-frame' : ''}`}>
               <img
                 src={displayedImage}
                 alt={showSizeReference && sizeReference ? `${product.name}, illustrative ${sizeReference.label} size reference` : product.name}
-                className="max-w-full max-h-full object-contain"
+                className={`max-w-full max-h-full object-contain ${product.id === 'folding-double-photo-panel' && !showSizeReference ? 'mp-fold-3d' : ''}`}
               />
               <div className="absolute top-2 left-2">
                 <span className="px-4 py-2 bg-white/90 backdrop-blur-md text-[10px] font-black tracking-[0.2em] rounded-full text-[#41137e] uppercase shadow-sm">
@@ -326,6 +326,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                     file={selectedFile}
                     ratio={getFrameRatio(selectedVariant?.size)}
                     sizeLabel={selectedVariant?.size}
+                    allowSecondPanel={product.category === 'Photo' || product.category === 'Backdrop' || product.id === 'themed-party-panel-set'}
                   />
                 )}
               </div>
@@ -362,7 +363,7 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                   <span className="text-5xl font-black text-[#00bff3] tracking-tighter">${totalPrice.toFixed(2)}</span>
                </div>
                <button 
-                className={`flex-grow py-5 text-white rounded-full font-black text-sm tracking-widest uppercase transition-all shadow-xl flex items-center justify-center gap-2 ${
+                className={`mp-btn-buy flex-grow py-5 text-white rounded-full font-black text-sm tracking-widest uppercase transition-all shadow-xl flex items-center justify-center gap-2 ${
                   selectedFile ? 'bg-[#d90082] hover:bg-[#ff2a70] hover:scale-105 active:scale-95' : 'bg-slate-300 cursor-not-allowed'
                 }`}
                 onClick={async () => {
