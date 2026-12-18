@@ -5,6 +5,7 @@ import { Upload, Sparkles, Calendar, MapPin, Building2, User, Mail, Phone, Arrow
 import Image from 'next/image';
 
 import { useProducts } from '../../context/ProductContext';
+import { ARTWORK_ACCEPT, ARTWORK_HELP, prepareArtworkFile } from '../../lib/artworkFile';
 
 export default function QuotePage() {
   const { t, uploadImage } = useProducts();
@@ -12,6 +13,8 @@ export default function QuotePage() {
   const [success, setSuccess] = useState(false);
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [step, setStep] = useState(1);
+  const [stepError, setStepError] = useState('');
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files) {
@@ -22,7 +25,51 @@ export default function QuotePage() {
       } else {
         setSelectedFiles(files);
       }
+      setStepError('');
     }
+  };
+
+  // Step gate: each step validates only its own fields before moving on.
+  const stepIsValid = (form: HTMLFormElement, n: number): boolean => {
+    if (n === 1) {
+      if (form.querySelectorAll('input[name="needs"]:checked').length === 0) {
+        setStepError('Please choose at least one piece so we can quote it.');
+        return false;
+      }
+    }
+    if (n === 2) {
+      for (const name of ['eventDate', 'location', 'budget']) {
+        const field = form.elements.namedItem(name) as HTMLInputElement | HTMLSelectElement | null;
+        if (!field || !field.value) {
+          setStepError('Please complete the event date, location and budget for this step.');
+          field?.focus();
+          return false;
+        }
+      }
+    }
+    if (n === 3) {
+      for (const name of ['name', 'email', 'phone']) {
+        const field = form.elements.namedItem(name) as HTMLInputElement | null;
+        if (!field || !field.value.trim() || (name === 'email' && !field.value.includes('@'))) {
+          setStepError('Please add your name, email and phone so we can send your quote.');
+          field?.focus();
+          return false;
+        }
+      }
+      if (selectedFiles.length === 0) {
+        setStepError('Please attach your artwork or inspiration file — we cannot prepare a quote without it.');
+        return false;
+      }
+    }
+    setStepError('');
+    return true;
+  };
+
+  const goToStep = (n: number) => {
+    const form = document.querySelector('form') as HTMLFormElement | null;
+    if (form && n > step && !stepIsValid(form, step)) return;
+    setStep(n);
+    setStepError('');
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -33,13 +80,22 @@ export default function QuotePage() {
     // Get form data
     const formData = new FormData(e.target as HTMLFormElement);
     
+    const form = e.target as HTMLFormElement;
+    if (!stepIsValid(form, 3)) {
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      // 1. Upload files first
+      // 1. Verify and upload files first — the shared artwork rule: no
+      // verified real file, no quote request.
       const fileUrls: string[] = [];
+      const fileNames: string[] = [];
       for (let i = 0; i < selectedFiles.length; i++) {
         setUploadProgress(Math.round(((i + 1) / selectedFiles.length) * 100));
-        const url = await uploadImage(selectedFiles[i], 'client-assets');
+        const url = await prepareArtworkFile(selectedFiles[i], uploadImage);
         fileUrls.push(url);
+        fileNames.push(selectedFiles[i].name);
       }
 
             const data = {
@@ -54,6 +110,7 @@ export default function QuotePage() {
         needs: formData.getAll('needs'),
         notes: formData.get('notes'),
         fileUrls, // Send the uploaded links
+        fileNames,
       };// 2. Send Email
       const response = await fetch('/api/email', {
         method: 'POST',
@@ -129,13 +186,27 @@ export default function QuotePage() {
               </button>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="relative z-10 space-y-8">
+            <form onSubmit={handleSubmit} className="relative z-10 space-y-8" noValidate>
               <h2 className="text-2xl font-black text-[#0f172a] mb-2">
                 Tell us about your Vision
               </h2>
 
-              {/* Row 1: Contact Info */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {/* Step indicator */}
+              <div className="flex items-center gap-2">
+                {['Your pieces', 'Event & sizes', 'Artwork & contact'].map((label, i) => (
+                  <div key={label} className="flex items-center gap-2">
+                    <span className={`flex items-center gap-2 text-[10px] font-black uppercase tracking-widest ${step === i + 1 ? 'text-[#cc004e]' : 'text-slate-400'}`}>
+                      <span className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] ${step === i + 1 ? 'bg-[#cc004e] text-white' : 'bg-slate-100 text-slate-400'}`}>{i + 1}</span>
+                      {label}
+                    </span>
+                    {i < 2 && <span className="w-6 h-px bg-slate-200" />}
+                  </div>
+                ))}
+              </div>
+              {stepError && <p className="text-sm font-bold text-[#cc004e]">{stepError}</p>}
+
+              {/* Step 3: Contact Info */}
+              <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 ${step === 3 ? '' : 'hidden'}`}>
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-slate-700 flex items-center gap-2">
                     <User size={14} /> Full Name
@@ -162,8 +233,8 @@ export default function QuotePage() {
                 </div>
               </div>
 
-              {/* Row 2: Event Details */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100">
+              {/* Step 2: Event Details */}
+              <div className={`grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-100 ${step === 2 ? '' : 'hidden'}`}>
                 <div className="space-y-2">
                   <label className="text-sm font-bold text-slate-700 flex items-center gap-2">
                     <Calendar size={14} /> Event Date
@@ -193,8 +264,8 @@ export default function QuotePage() {
                 </div>
               </div>
 
-              {/* What do they need? */}
-              <div className="space-y-3 pt-4 border-t border-slate-100">
+              {/* Step 1: What do they need? */}
+              <div className={`space-y-3 ${step === 1 ? '' : 'hidden'}`}>
                 <label className="text-sm font-bold text-slate-700 block">
                   What do you need printed? (Select multiples)
                 </label>
@@ -208,19 +279,19 @@ export default function QuotePage() {
                 </div>
               </div>
 
-              {/* File Upload Zone */}
-              <div className="space-y-2 pt-4 border-t border-slate-100">
+              {/* Step 3: File Upload Zone (required) */}
+              <div className={`space-y-2 pt-4 border-t border-slate-100 ${step === 3 ? '' : 'hidden'}`}>
                 <label className="text-sm font-bold text-slate-700 block">
-                  Attach Files / Inspiration
+                  Attach Your Artwork / Inspiration (Required)
                 </label>
                 <div className="space-y-4">
                   <label className="block border-2 border-dashed border-slate-300 rounded-2xl p-8 text-center hover:bg-slate-50 hover:border-[#ff2a70]/50 transition-all cursor-pointer group bg-white relative">
-                    <input 
-                      type="file" 
-                      multiple 
+                    <input
+                      type="file"
+                      multiple
                       onChange={handleFileChange}
-                      accept="image/*,.pdf,.ai" 
-                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer" 
+                      accept={ARTWORK_ACCEPT}
+                      className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
                     />
                     <div className="w-12 h-12 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-[#ff2a70]/10 transition-colors pointer-events-none">
                       <Upload size={20} className="text-slate-400 group-hover:text-[#ff2a70]" />
@@ -229,7 +300,7 @@ export default function QuotePage() {
                       {selectedFiles.length > 0 ? `${selectedFiles.length} files selected` : 'Tap to upload or drag files here'}
                     </p>
                     <p className="text-slate-500 text-sm font-light pointer-events-none">
-                      Inspiration photos, final art (PDF, AI, PNG). Max 10 files / 50MB.
+                      Inspiration photos or final art. {ARTWORK_HELP}. Max 10 files.
                     </p>
                   </label>
                   
@@ -254,15 +325,38 @@ export default function QuotePage() {
                 </div>
               </div>
 
-              {/* Notes */}
-              <div className="space-y-2">
+              {/* Step 2 (continued): Notes / Measurements */}
+              <div className={`space-y-2 ${step === 2 ? '' : 'hidden'}`}>
                 <label className="text-sm font-bold text-slate-700 block">
                   Additional Details / Measurements
                 </label>
                 <textarea name="notes" rows={4} className="w-full bg-slate-50/50 border border-slate-200 rounded-xl px-4 py-3 text-[#0f172a] focus:outline-none focus:ring-2 focus:ring-[#ff2a70]/50 focus:bg-white transition-all resize-none" placeholder="Enter exact measurements if known, special requirements, etc..."></textarea>
               </div>
 
-              {/* Submit Button */}
+              {/* Step navigation */}
+              <div className="flex gap-3">
+                {step > 1 && (
+                  <button
+                    type="button"
+                    onClick={() => goToStep(step - 1)}
+                    className="px-8 py-5 rounded-2xl border-2 border-slate-200 text-slate-600 font-black text-lg hover:border-[#ff2a70] hover:text-[#ff2a70] transition-all"
+                  >
+                    Back
+                  </button>
+                )}
+                {step < 3 && (
+                  <button
+                    type="button"
+                    onClick={() => goToStep(step + 1)}
+                    className="flex-grow py-5 rounded-2xl bg-[#0f172a] text-white font-black text-lg flex items-center justify-center gap-3 hover:bg-[#ff2a70] transition-all shadow-[0_10px_30px_rgba(15,23,42,0.2)] group"
+                  >
+                    Continue <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                  </button>
+                )}
+              </div>
+
+              {/* Submit Button (final step only) */}
+              {step === 3 && (
               <button
                 type="submit"
                 disabled={isSubmitting}
@@ -273,6 +367,7 @@ export default function QuotePage() {
                   : 'Request VIP Quote'}
                 {!isSubmitting && <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />}
               </button>
+              )}
               <p className="text-xs text-center text-slate-500 font-medium">
                 Your data is secure. Response in less than 24 business hours.
               </p>
