@@ -92,6 +92,43 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
   const rushDesc = (product as any).rush_desc || ('Same-day, with our pre-approval and subject to availability. Request by 11 AM for 5–6 PM pickup.');
   const totalPrice = basePrice + (isRushOrder ? rushSurcharge : 0);
 
+  // Foam thickness cards (Extra Large backdrop only). The cards are shortcuts
+  // for the size selector: thin sizes are the plain "NxN ft" variants and
+  // thick sizes carry "Thick Foam Regular/Premium" in their name. Picking a
+  // card just selects the matching variant, so the live price stays in sync.
+  const isThickSize = (size?: string) => !!size && size.includes('Thick Foam');
+  const baseDimOf = (size?: string) => {
+    const m = size?.match(/(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)\s*ft/i);
+    return m ? `${Number(m[1])}x${Number(m[2])}` : null;
+  };
+  const selectedIsThick = isThickSize(selectedVariant?.size);
+  const selectedThickTier: 'Regular' | 'Premium' =
+    selectedVariant?.size.includes('Premium') ? 'Premium' : 'Regular';
+  const selectedBaseDim = baseDimOf(selectedVariant?.size);
+  const pickVariant = (variant?: Variant) => {
+    if (variant) {
+      setSelectedVariant(variant);
+      setShowSizeReference(true);
+    }
+  };
+  const selectThinFoam = () => {
+    const match = product.variants?.find(
+      v => !isThickSize(v.size) && baseDimOf(v.size) === selectedBaseDim
+    );
+    // Dimensions without a thin version (e.g. 8x16) fall back to 8x12 ft thin.
+    pickVariant(match || product.variants?.find(v => v.size === '8x12 ft'));
+  };
+  const selectThickFoam = (tier: 'Regular' | 'Premium') => {
+    const match = product.variants?.find(
+      v => isThickSize(v.size) && baseDimOf(v.size) === selectedBaseDim && v.size.includes(tier)
+    );
+    // Dimensions without a thick version (5x5, 6x6, 7x7) use 8x8 Thick.
+    const fallback = product.variants?.find(
+      v => isThickSize(v.size) && baseDimOf(v.size) === '8x8' && v.size.includes(tier)
+    );
+    pickVariant(match || fallback);
+  };
+
   if (!isOpen || typeof document === 'undefined') return null;
 
   return createPortal(
@@ -295,31 +332,77 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 </div>
               </div>
 
-              {/* Foam thickness comparison — Extra Large backdrop only */}
+              {/* Foam thickness selector — Extra Large backdrop only. The cards
+                  are real buttons synced with the size selector above. */}
               {product.id === 'extra-large-foam-backdrop' && (
                 <div>
                   <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Choose your foam thickness</label>
-                  <div className="grid grid-cols-2 gap-3">
-                    <figure className="rounded-3xl bg-[#F9F6FF] border border-purple-100 p-3">
-                      <img
-                        src="/images/foam-thin-316.jpg"
-                        alt="Regular foam board edge, 3/16 inch thick"
-                        className="w-full h-36 object-cover rounded-2xl mb-3"
-                      />
-                      <figcaption className="text-center text-xs font-bold text-slate-600">
-                        Regular foam — 3/16 in
-                      </figcaption>
-                    </figure>
-                    <figure className="rounded-3xl bg-[#F9F6FF] border border-purple-100 p-3">
-                      <img
-                        src="/images/foam-thick-12.jpg"
-                        alt="Thick foam board edge, 1/2 inch thick"
-                        className="w-full h-36 object-cover rounded-2xl mb-3"
-                      />
-                      <figcaption className="text-center text-xs font-bold text-slate-600">
-                        Thick foam — 1/2 in, stronger and more durable
-                      </figcaption>
-                    </figure>
+                  <div className="grid grid-cols-2 gap-3 items-start">
+                    <div
+                      className={`rounded-3xl border-2 p-3 transition-all ${
+                        !selectedIsThick
+                          ? 'bg-[#FFF8E7] border-[#E8C578] ring-2 ring-[#E8C578]/60 shadow-md'
+                          : 'bg-[#F9F6FF] border-purple-100 hover:border-[#E8C578]'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={selectThinFoam}
+                        aria-pressed={!selectedIsThick}
+                        className="w-full text-left cursor-pointer"
+                      >
+                        <img
+                          src="/images/foam-thin-316.jpg"
+                          alt="Regular foam board edge, 3/16 inch thick"
+                          className="w-full h-36 object-cover rounded-2xl mb-3"
+                        />
+                        <span className="block text-center text-xs font-bold text-slate-600">
+                          Regular foam — 3/16 in
+                        </span>
+                      </button>
+                    </div>
+                    <div
+                      className={`rounded-3xl border-2 p-3 transition-all ${
+                        selectedIsThick
+                          ? 'bg-[#FFF8E7] border-[#E8C578] ring-2 ring-[#E8C578]/60 shadow-md'
+                          : 'bg-[#F9F6FF] border-purple-100 hover:border-[#E8C578]'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => selectThickFoam(selectedThickTier)}
+                        aria-pressed={selectedIsThick}
+                        className="w-full text-left cursor-pointer"
+                      >
+                        <img
+                          src="/images/foam-thick-12.jpg"
+                          alt="Thick foam board edge, 1/2 inch thick"
+                          className="w-full h-36 object-cover rounded-2xl mb-3"
+                        />
+                        <span className="block text-center text-xs font-bold text-slate-600">
+                          Thick foam — 1/2 in, stronger and more durable
+                        </span>
+                      </button>
+                      {selectedIsThick && (
+                        <div className="grid grid-cols-2 gap-2 mt-3">
+                          {(['Regular', 'Premium'] as const).map(tier => (
+                            <button
+                              key={tier}
+                              type="button"
+                              onClick={() => selectThickFoam(tier)}
+                              aria-pressed={selectedThickTier === tier}
+                              className={`rounded-full px-3 py-2 text-xs font-black transition-colors cursor-pointer ${
+                                selectedThickTier === tier
+                                  ? 'bg-[#E8C578] text-[#3a2a00] shadow'
+                                  : 'bg-white border-2 border-slate-200 text-slate-600 hover:border-[#E8C578]'
+                              }`}
+                            >
+                              {tier}
+                            </button>
+                          ))}
+                        </div>
+                      )}
+                    </div>
                   </div>
                 </div>
               )}
