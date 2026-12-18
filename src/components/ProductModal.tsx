@@ -295,6 +295,35 @@ const ProductModal: React.FC<ProductModalProps> = ({ product, isOpen, onClose, o
                 </div>
               </div>
 
+              {/* Foam thickness comparison — Extra Large backdrop only */}
+              {product.id === 'extra-large-foam-backdrop' && (
+                <div>
+                  <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Choose your foam thickness</label>
+                  <div className="grid grid-cols-2 gap-3">
+                    <figure className="rounded-3xl bg-[#F9F6FF] border border-purple-100 p-3">
+                      <img
+                        src="/images/foam-thin-316.jpg"
+                        alt="Regular foam board edge, 3/16 inch thick"
+                        className="w-full h-36 object-cover rounded-2xl mb-3"
+                      />
+                      <figcaption className="text-center text-xs font-bold text-slate-600">
+                        Regular foam — 3/16 in
+                      </figcaption>
+                    </figure>
+                    <figure className="rounded-3xl bg-[#F9F6FF] border border-purple-100 p-3">
+                      <img
+                        src="/images/foam-thick-12.jpg"
+                        alt="Thick foam board edge, 1/2 inch thick"
+                        className="w-full h-36 object-cover rounded-2xl mb-3"
+                      />
+                      <figcaption className="text-center text-xs font-bold text-slate-600">
+                        Thick foam — 1/2 in, stronger and more durable
+                      </figcaption>
+                    </figure>
+                  </div>
+                </div>
+              )}
+
               {/* File Upload Mandatory */}
               <div>
                 <label className="block text-xs font-black text-slate-400 uppercase tracking-widest mb-3">Print Artwork (Required)</label>
