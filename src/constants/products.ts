@@ -77,6 +77,32 @@ export const CATEGORIZED_PRODUCTS = {
         ]
       },
       {
+        id: "extra-large-foam-backdrop",
+        name: "Extra Large Foam Board Backdrop",
+        category: "Backdrop",
+        image: "/images/extra-large-samoa-8x8.jpg",
+        description: "A giant foam board backdrop built from joined panels, standing 8 feet tall. Printed with your own photo or design, it makes a striking focal point for weddings, quinceañeras, birthdays, and corporate events. Stand included, for indoor use, and it ships folded nationwide.",
+        themes: ["wedding", "birthday", "corporate", "quinceanera", "graduation"],
+        price: 320.00,
+        variants: [
+          { size: "8x8 ft", price: 320.00 },
+          { size: "8x12 ft", price: 590.00 },
+        ]
+      },
+      {
+        id: "folding-double-photo-panel",
+        name: "Folding Double Photo Panel",
+        category: "Photo",
+        image: "/images/folding-double-panel.jpg",
+        description: "Two tall photo boards joined together into one folding piece, printed on both sides with your photos. Upload your photo and see a preview of how it looks before you order. Folds flat for transport and stands tall at your event.",
+        themes: ["birthday", "wedding", "corporate"],
+        price: 300.00,
+        variants: [
+          { size: "7 ft (two joined boards)", price: 300.00 },
+          { size: "8 ft (two joined boards)", price: 320.00 },
+        ]
+      },
+      {
         id: "adhesive-vinyl-backdrop",
         name: "Adhesive Vinyl Backdrop",
         category: "Backdrop",
@@ -280,6 +306,18 @@ export const CATEGORIZED_PRODUCTS = {
         price: 240.00,
         includes: ["1 Welcome Sign (5 ft tall x 3.5 ft wide)", "1 Backdrop (6x4 ft)", "Stands Included"],
         themes: ["wedding", "sikh wedding", "anand karaj"]
+      },
+      {
+        id: "themed-party-panel-set",
+        name: "Themed Party Panel Set",
+        category: "Signature",
+        image: "/images/party-panel-set.jpg",
+        description: "A set of two shaped foam panels, one 6 ft and one 7 ft tall, plus a mini cut out on top. Fully personalized with the name and age, designed around your child's birthday theme.",
+        price: 295.00,
+        variants: [
+          { size: "Set: 6 ft panel + 7 ft panel + mini cut out", price: 295.00 },
+        ],
+        themes: ["birthday"]
       },
       {
         id: "essential-kit",
