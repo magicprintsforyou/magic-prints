@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import MountedPreview from './MountedPreview';
 
 // Preview of the customer's own artwork inside a frame with the aspect ratio
 // of the selected print size. "Fill" covers the frame (artwork can be moved
@@ -10,11 +11,13 @@ interface ArtworkPreviewProps {
   // the image's own proportions.
   ratio: number | null;
   sizeLabel?: string;
+  // Panel/board products can also preview a second matching panel.
+  allowSecondPanel?: boolean;
 }
 
 const clamp = (v: number) => Math.max(-50, Math.min(50, v));
 
-const ArtworkPreview: React.FC<ArtworkPreviewProps> = ({ file, ratio, sizeLabel }) => {
+const ArtworkPreview: React.FC<ArtworkPreviewProps> = ({ file, ratio, sizeLabel, allowSecondPanel = false }) => {
   const [url, setUrl] = useState<string>('');
   const [naturalRatio, setNaturalRatio] = useState<number | null>(null);
   const [mode, setMode] = useState<'fill' | 'fit'>('fill');
@@ -122,6 +125,14 @@ const ArtworkPreview: React.FC<ArtworkPreviewProps> = ({ file, ratio, sizeLabel 
       ) : (
         <p className="mt-3 text-[11px] font-medium text-slate-400">Fit shows your whole image inside the frame; empty space may remain at the edges.</p>
       )}
+      <MountedPreview
+        imageUrl={url}
+        ratio={frameRatio}
+        mode={mode}
+        offset={offset}
+        sizeLabel={sizeLabel}
+        allowSecondPanel={allowSecondPanel}
+      />
     </div>
   );
 };
