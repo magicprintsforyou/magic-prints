@@ -90,6 +90,32 @@ export const CATEGORIZED_PRODUCTS = {
         ]
       },
       {
+        id: "rodeo-entrance-arch",
+        name: "Rodeo Entrance Arch",
+        category: "Backdrop",
+        image: "/images/rodeo-entrance-arch.jpg",
+        description: "A grand entrance arch made of two joined foam board panels with your rodeo or western design. It frames the doorway of the party and makes the perfect first photo spot for your guests. Stand included, for indoor use.",
+        themes: ["birthday", "rodeo", "western", "kids party"],
+        price: 300.00,
+        variants: [
+          { size: "7x7 ft", price: 300.00 },
+          { size: "8x8 ft", price: 320.00 },
+        ]
+      },
+      {
+        id: "rodeo-barn-backdrop",
+        name: "Rodeo Barn Backdrop",
+        category: "Backdrop",
+        image: "/images/rodeo-barn-backdrop.jpg",
+        description: "A pink barn backdrop built from two joined foam board panels, personalized with the birthday name and age. A sweet western backdrop for rodeo, farm and cowgirl parties. Stand included, for indoor use.",
+        themes: ["birthday", "rodeo", "western", "kids party"],
+        price: 300.00,
+        variants: [
+          { size: "7x7 ft", price: 300.00 },
+          { size: "8x8 ft", price: 320.00 },
+        ]
+      },
+      {
         id: "folding-double-photo-panel",
         name: "Folding Double Photo Panel",
         category: "Photo",
@@ -318,6 +344,30 @@ export const CATEGORIZED_PRODUCTS = {
           { size: "Set: 6 ft panel + 7 ft panel + mini cut out", price: 295.00 },
         ],
         themes: ["birthday"]
+      },
+      {
+        id: "graduation-panel-set-6ft",
+        name: "Graduation Panel Set",
+        category: "Signature",
+        image: "/images/graduation-panel-set.jpg",
+        description: "A set of two 6 ft photo boards printed with your graduate's portraits, plus a matching mini board. A complete display for graduation parties and photo areas, ready to stand at the entrance or behind the cake table.",
+        price: 250.00,
+        variants: [
+          { size: "Set of 2 boards, 6 ft each", price: 250.00 },
+        ],
+        themes: ["graduation"]
+      },
+      {
+        id: "boards-balloon-arch-set",
+        name: "Boards and Organic Balloon Arch Set",
+        category: "Signature",
+        image: "/images/boards-balloon-arch-set.jpg",
+        description: "A full event set: custom printed backdrop boards finished with an organic balloon arch in your colors. A complete, ready-made photo area for corporate events, awareness days and brand celebrations. Delivery and installation are additional.",
+        price: 780.00,
+        variants: [
+          { size: "Backdrop boards with organic balloon arch", price: 780.00 },
+        ],
+        themes: ["corporate"]
       },
       {
         id: "essential-kit",
